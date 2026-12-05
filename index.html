@@ -133,9 +133,9 @@ const BK=z=>`<svg width="${z}" height="${z}" viewBox="0 0 120 120" aria-hidden="
 const ic=d=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3B1D14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON={target:ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'),week:ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>'),foreign:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),train:ic('<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>')};
 
-const top=(t,s,back)=>back?`<div class="top col"><button class="back" data-go="home">← 返回首頁</button><div><h1>${t}</h1><p>${s}</p></div></div>`:`<div class="top"><div style="flex:1"><h1>${t}</h1><p>${s}</p></div>${BK(76)}</div>`;
+const hdr=(t,s,back)=>back?`<div class="top col"><button class="back" data-go="home">← 返回首頁</button><div><h1>${t}</h1><p>${s}</p></div></div>`:`<div class="top"><div style="flex:1"><h1>${t}</h1><p>${s}</p></div>${BK(76)}</div>`;
 const st=(k,l,v)=>`<div class="row"><span>${l}</span><div class="step"><button type="button" data-d="-1" aria-label="減少${l}">−</button><input type="number" min="0" inputmode="numeric" data-k="${k}" value="${v||0}" aria-label="${l}"><button type="button" data-d="1" aria-label="增加${l}">+</button></div></div>`;
-const status=()=>`<span class="${err?'err':'msg'}">${err||msg}</span>`;
+const stat=()=>`<span class="${err?'err':'msg'}">${err||msg}</span>`;
 const weekPick=()=>`<div class="card"><div class="row"><span>統計週次</span><input class="in" style="width:170px" type="date" id="wd" value="${wk}" aria-label="統計週次"></div><div class="hint">統計週期 ${range(wk)}</div></div>`;
 const meBar=()=>`<div class="hint" style="text-align:center">${me}</div>`;
 
@@ -143,7 +143,7 @@ function home(){
   const t=S.targets[me];
   const tl=[['target','設定目標','人員・組長・FT・PT','#FFE3A3'],['week','每週填報','招募・離職人數','#FFD0CC'],['foreign','外籍生','履歷・錄取人數','#D7EBD0'],['train','培訓組長','預計培訓計劃','#CFE3F5']]
    .map(([g,a,b,c])=>`<button class="tile" style="background:${c}" data-go="${g}">${ICON[g]}<b>${a}</b><small>${b}</small></button>`).join('');
-  return top('新竹區人力追蹤','餐廳經理・手機填報')+`<div class="body">
+  return hdr('新竹區人力追蹤','餐廳經理・手機填報')+`<div class="body">
   <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">你的餐廳</span>
   <select class="sel" id="me" aria-label="選擇你的餐廳"><option value="">請選擇</option>${GR.map(([g,a])=>`<optgroup label="${g}">${a.map(r=>`<option${r===me?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select></div>
   ${me&&!t?'<div class="card" style="background:#FFE3A3">第一次使用，請先按「設定目標」。</div>':''}
@@ -153,14 +153,14 @@ function home(){
 }
 function target(){
   const t=S.targets[me]||{};
-  return top('設定目標',me,1)+`<div class="body" id="pg"><div class="card"><h2>人力目標</h2>${st('tgt','人員目標',t.tgt)}${st('lead','組長目標',t.lead)}${st('ft','FT 目標',t.ft)}${st('pt','PT 目標',t.pt)}</div>
+  return hdr('設定目標',me,1)+`<div class="body" id="pg"><div class="card"><h2>人力目標</h2>${st('tgt','人員目標',t.tgt)}${st('lead','組長目標',t.lead)}${st('ft','FT 目標',t.ft)}${st('pt','PT 目標',t.pt)}</div>
   <div class="card"><h2>目前在職人數</h2><p class="hint" style="margin:0 0 8px">用來計算達成率與缺口，之後會自動加上每週新進、扣掉離職。</p>${st('cft','現有 FT',t.cft)}${st('cpt','現有 PT',t.cpt)}${st('cl','現有組長',t.cl)}</div>
-  <button class="btn" data-save="target">儲存目標</button>${status()}</div>`;
+  <button class="btn" data-save="target">儲存目標</button>${stat()}</div>`;
 }
 const rec=()=>(S.weeks[wk]||{})[me]||{};
-function week(){const d=rec();return top('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}</div><button class="btn" data-save="week">送出本週填報</button>${status()}</div>`}
-function foreign(){const d=rec();return top('外籍生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><button class="btn" data-save="foreign">送出外籍生資料</button>${status()}</div>`}
-function train(){const d=rec();return top('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div class="row"><span>預計完成月份</span><select class="sel" style="border-radius:14px;background:#FFF4E0" data-k="tmo" aria-label="預計完成月份"><option value="">—</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}"${d.tmo==i+1?' selected':''}>${i+1} 月</option>`).join('')}</select></div></div><button class="btn" data-save="train">送出培訓計劃</button>${status()}</div>`}
+function week(){const d=rec();return hdr('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}</div><button class="btn" data-save="week">送出本週填報</button>${stat()}</div>`}
+function foreign(){const d=rec();return hdr('外籍生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><button class="btn" data-save="foreign">送出外籍生資料</button>${stat()}</div>`}
+function train(){const d=rec();return hdr('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div class="row"><span>預計完成月份</span><select class="sel" style="border-radius:14px;background:#FFF4E0" data-k="tmo" aria-label="預計完成月份"><option value="">—</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}"${d.tmo==i+1?' selected':''}>${i+1} 月</option>`).join('')}</select></div></div><button class="btn" data-save="train">送出培訓計劃</button>${stat()}</div>`}
 function done(){
   const cf=[[40,60,16,'50%','#F6B73C'],[300,90,14,'4px','#D6192B'],[70,200,12,'4px','#F6B73C'],[320,240,16,'50%','#D6192B'],[110,40,12,'4px','#D6192B'],[250,40,14,'50%','#F6B73C']].map(([x,y,s,r,c])=>`<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:${r};background:${c}"></span>`).join('');
   return `<div class="ok" style="position:relative;overflow:hidden">${cf}<div class="pop" style="width:200px;height:200px;border-radius:50%;background:#FFE3A3;border:3px solid #3B1D14;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #3B1D14">${BK(150)}</div>
@@ -182,7 +182,7 @@ function report(){
     return `<div class="card"><div class="gt"><span>${gn}</span><em>${list.length} 家</em></div><table><thead><tr><th>餐廳</th><th>招募</th><th>離職</th><th>FT缺</th><th>PT缺</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join('');
   const tr=R.filter(r=>n(r.e.tm)>0).map(r=>`<tr><td>${r.name}</td><td>${n(r.e.tm)}</td><td>${r.e.tmo?r.e.tmo+' 月':'—'}</td></tr>`).join('');
   const noT=R.filter(r=>r.none).length;
-  return top('區經理報告','統計週期 '+range(wk),1)+`<div class="body">${weekPick()}
+  return hdr('區經理報告','統計週期 '+range(wk),1)+`<div class="body">${weekPick()}
   <div class="hint" style="text-align:center">本週已填 ${filled}／${RS.length} 家${noT?'｜'+noT+' 家尚未設定目標':''}</div>
   <div class="sum"><div class="s"><b>${sum(R,r=>n(r.e.rf)+n(r.e.rp))}</b><span>招募</span></div><div class="s"><b>${sum(R,r=>n(r.e.lf)+n(r.e.lp))}</b><span>離職</span></div><div class="s"><b>${sum(A,r=>r.gf)}</b><span>FT缺</span></div><div class="s"><b>${sum(A,r=>r.gp)}</b><span>PT缺</span></div></div>
   ${g}
