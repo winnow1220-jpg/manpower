@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
+html,body,button,input,select,label,a{touch-action:manipulation;-webkit-text-size-adjust:100%}
+
 *{box-sizing:border-box}
 body{margin:0;background:#FFF4E0;color:#3B1D14;font:500 15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:calc(30px + env(safe-area-inset-bottom,0))}
@@ -341,6 +343,11 @@ app.addEventListener('change',e=>{
   else if(e.target.id==='md'&&e.target.value){mo=e.target.value;render()}
 });
 loadReport('').then(ok=>{page=ok?'report':'login';render()});
+
+/* 防止 iOS 雙指縮放（連點放大由 CSS touch-action 處理，不影響連續按 +） */
+(function(){
+ ['gesturestart','gesturechange','gestureend'].forEach(function(g){document.addEventListener(g,function(e){if(!(e.target.closest&&e.target.closest('#ov')))e.preventDefault()},{passive:false})});
+})();
 </script>
 </body>
 </html>
