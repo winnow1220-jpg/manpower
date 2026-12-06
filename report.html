@@ -96,6 +96,7 @@ td.n{color:#D6192B;font-weight:900}
 .db .ck{width:28px;height:28px;border-radius:50%;background:#1f9a47;display:flex;align-items:center;justify-content:center;flex:none}
 .db .ai{background:#e4f2e8;border-radius:12px;padding:14px 18px;margin-top:12px;font-size:19px;font-weight:700;color:#14532d}
 .db .ai strong{font-weight:900;margin-right:12px;color:#157a3a}
+#pk{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}#pk .bx{background:#FFF3DC;border:4px solid #3B1D14;border-radius:28px;padding:20px;width:100%;max-width:420px;display:grid;gap:12px}#pk h2{margin:0;font-size:20px;color:#3B1D14}
 #ov{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.82);display:flex;flex-direction:column}
 #ov .bar2{display:flex;gap:10px;padding:calc(10px + env(safe-area-inset-top,0)) 12px 10px;background:#3B1D14}
 #ov .bar2 button{flex:1;font:900 16px "Noto Sans TC",sans-serif;border:3px solid #fff;border-radius:22px;min-height:46px;color:#fff;background:#D6192B}
@@ -326,6 +327,11 @@ app.addEventListener('click',e=>{
   else if(t.dataset.orgyes){t.disabled=true;t.textContent='儲存中…';saveOrg()}
   else if(t.dataset.login){const pw=(document.getElementById('pw')||{}).value||'';if(!pw){err='請輸入密碼。';render();return}t.disabled=true;t.textContent='登入中…';loadReport(pw).then(ok=>{if(ok)page='report';render()})}
   else if(t.dataset.reload){t.disabled=true;t.textContent='載入中…';loadReport(PW).then(ok=>{if(!ok){PW='';page='login'}render()})}
+  else if(t.dataset.ex==='3'){const d=document.createElement('div');d.id='pk';
+    d.innerHTML=`<div class="bx"><h2>要產生哪一種儀表板圖片？</h2><button class="btn" data-pick="w">週報<br><small>${range(wk)}</small></button><button class="btn dk" data-pick="m">月報<br><small>${mo.slice(0,4)}年${+mo.slice(5,7)}月</small></button><button class="btn lt" data-pick="x">取消</button></div>`;
+    d.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!b.dataset.pick)return;const m=b.dataset.pick;d.remove();if(m==='x')return;
+      if(m==='m'&&mode==='w')mo=wk.slice(0,7);mode=m;msg='';render();const ib=app.querySelector('[data-ex="3"]');if(ib)makeImage(ib)});
+    document.body.appendChild(d)}
   else if(t.dataset.ex){t.dataset.ex==='3'?makeImage(t):t.dataset.ex==='1'?exportWeek():exportAll()}
 });
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw'){const b=app.querySelector('[data-login]');if(b)b.click()}});
