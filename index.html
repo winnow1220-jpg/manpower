@@ -92,7 +92,7 @@ const meBar=()=>`<div class="hint" style="text-align:center">${me}</div>`;
 
 function home(){
   const t=S.targets[me];
-  const tl=[['target','設定目標','人員・組長・FT・PT','#FFE3A3'],['week','每週填報','招募・離職人數','#FFD0CC'],['foreign','外籍生','履歷・錄取人數','#D7EBD0'],['train','培訓組長','預計培訓計劃','#CFE3F5']]
+  const tl=[['target','設定目標','人員・組長・FT・PT','#FFE3A3'],['week','每週填報','招募・離職人數','#FFD0CC'],['foreign','外籍生／在地生','履歷・錄取人數','#D7EBD0'],['train','培訓組長','預計培訓計劃','#CFE3F5']]
    .map(([g,a,b,c])=>`<button class="tile" style="background:${c}" data-go="${g}">${ICON[g]}<b>${a}</b><small>${b}</small></button>`).join('');
   return hdr('新竹區人力追蹤','餐廳經理・手機填報')+`<div class="body">
   <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">你的餐廳</span>
@@ -109,7 +109,7 @@ function target(){
 }
 const rec=()=>(S.weeks[wk]||{})[me]||{};
 function week(){const d=rec();return hdr('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}</div><button class="btn" data-save="week">送出本週填報</button>${stat()}</div>`}
-function foreign(){const d=rec();return hdr('外籍生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><button class="btn" data-save="foreign">送出外籍生資料</button>${stat()}</div>`}
+function foreign(){const d=rec();return hdr('外籍生／在地生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><div class="card"><h2>在地生</h2>${st('lres','收到履歷（份）',d.lres)}${st('lhire','錄取人數',d.lhire)}</div><button class="btn" data-save="foreign">送出外籍生／在地生資料</button>${stat()}</div>`}
 function train(){const d=rec();return hdr('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div class="row"><span>預計完成月份</span><select class="sel" style="border-radius:14px;background:#FFF4E0" data-k="tmo" aria-label="預計完成月份"><option value="">—</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}"${d.tmo==i+1?' selected':''}>${i+1} 月</option>`).join('')}</select></div></div><button class="btn" data-save="train">送出培訓計劃</button>${stat()}</div>`}
 function done(){
   const cf=[[40,60,16,'50%','#F6B73C'],[300,90,14,'4px','#D6192B'],[70,200,12,'4px','#F6B73C'],[320,240,16,'50%','#D6192B'],[110,40,12,'4px','#D6192B'],[250,40,14,'50%','#F6B73C']].map(([x,y,s,r,c])=>`<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:${r};background:${c}"></span>`).join('');
@@ -131,7 +131,7 @@ app.addEventListener('click',e=>{
   else if(t.dataset.go){msg=err='';page=t.dataset.go;render()}
   else if(t.dataset.save==='target'){const d=readForm();if(d.ft+d.pt===0){err='請至少填 FT 或 PT 目標。';render();return}
     S.targets[me]=d;keep();err='';post({action:'target',name:me,d}).then(()=>finish('home',me+' 的目標已儲存。')).catch(fail)}
-  else if(t.dataset.save){const d=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,tm:0,tmo:''},rec(),readForm());
+  else if(t.dataset.save){const d=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,lres:0,lhire:0,tm:0,tmo:''},rec(),readForm());
     (S.weeks[wk]=S.weeks[wk]||{})[me]=d;keep();err='';
     post({action:'week',wk,name:me,d}).then(()=>finish('home',me+' 本週（'+range(wk)+'）的資料已送給區經理，辛苦了！')).catch(fail)}
 });

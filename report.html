@@ -150,11 +150,11 @@ const weekPick=()=>`<div class="card"><div class="row"><span>統計週次</span>
 const meBar=()=>`<div class="hint" style="text-align:center">${me}</div>`;
 
 function calc(k){return RS.map(name=>{const t=RD.targets[name];const e0=(RD.weeks[k]||{})[name];
-  const e=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,tm:0,tmo:''},e0||{});
+  const e=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,lres:0,lhire:0,tm:0,tmo:''},e0||{});
   if(!t)return{name,none:true,filled:!!e0,e};
-  let f=n(t.cft),p=n(t.cpt),res=0,hire=0;
-  for(const w in RD.weeks){if(w>k)continue;const x=RD.weeks[w][name];if(!x)continue;f+=n(x.rf)-n(x.lf);p+=n(x.rp)-n(x.lp);res+=n(x.res);hire+=n(x.hire)}
-  return{name,t,f,p,res,hire,filled:!!e0,e,gf:Math.max(0,n(t.ft)-f),gp:Math.max(0,n(t.pt)-p)}})}
+  let f=n(t.cft),p=n(t.cpt),res=0,hire=0,lres=0,lhire=0;
+  for(const w in RD.weeks){if(w>k)continue;const x=RD.weeks[w][name];if(!x)continue;f+=n(x.rf)-n(x.lf);p+=n(x.rp)-n(x.lp);res+=n(x.res);hire+=n(x.hire);lres+=n(x.lres);lhire+=n(x.lhire)}
+  return{name,t,f,p,res,hire,lres,lhire,filled:!!e0,e,gf:Math.max(0,n(t.ft)-f),gp:Math.max(0,n(t.pt)-p)}})}
 function report(){
   const R=calc(wk),by={};R.forEach(r=>by[r.name]=r);const A=R.filter(r=>!r.none),filled=R.filter(r=>r.filled).length;
   const g=GR.map(([gn,list])=>{const rows=list.map(nm=>{const r=by[nm];const tag=r.filled?'':' <span class="no">未填</span>';
@@ -168,6 +168,7 @@ function report(){
   <div class="sum"><div class="s"><b>${sum(R,r=>n(r.e.rf)+n(r.e.rp))}</b><span>招募</span></div><div class="s"><b>${sum(R,r=>n(r.e.lf)+n(r.e.lp))}</b><span>離職</span></div><div class="s"><b>${sum(A,r=>r.gf)}</b><span>FT缺</span></div><div class="s"><b>${sum(A,r=>r.gp)}</b><span>PT缺</span></div></div>
   ${g}
   <div class="card"><h2>外籍生招募</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="s" style="box-shadow:none"><b>${sum(R,r=>n(r.e.res))}</b><span>本週履歷</span></div><div class="s" style="box-shadow:none"><b style="color:#2E9E4F">${sum(R,r=>n(r.e.hire))}</b><span>本週錄取</span></div></div><div class="hint" style="margin-top:8px">累計履歷 ${sum(A,r=>r.res)} 份｜累計錄取 ${sum(A,r=>r.hire)} 人</div></div>
+  <div class="card"><h2>在地生招募</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="s" style="box-shadow:none"><b>${sum(R,r=>n(r.e.lres))}</b><span>本週履歷</span></div><div class="s" style="box-shadow:none"><b style="color:#2E9E4F">${sum(R,r=>n(r.e.lhire))}</b><span>本週錄取</span></div></div><div class="hint" style="margin-top:8px">累計履歷 ${sum(A,r=>r.lres)} 份｜累計錄取 ${sum(A,r=>r.lhire)} 人</div></div>
   <div class="card"><h2>預計培訓組長</h2>${tr?`<table><thead><tr><th>餐廳</th><th>人數</th><th>預計完成</th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="hint" style="margin:0">本週沒有填寫培訓計劃。</p>'}</div>
   <button class="btn" data-ex="3">產生儀表板圖片（可下載）</button><button class="btn dk" data-go="org">組織異動（調整各單位的店）</button><button class="btn lt" data-reload="1">重新載入最新資料</button><button class="btn dk" data-ex="1">下載本週總表（Excel 可開）</button><button class="btn lt" data-ex="2">下載全部週明細</button></div>`;
 }
@@ -188,9 +189,9 @@ function dashHTML(){
     if(!a.length)return `<tr><td><b>${lab}</b></td><td colspan="4" style="color:#8a978f">尚未設定目標</td></tr>`;
     const pf=pct(sum(a,r=>r.f),sum(a,r=>n(r.t.ft))),pp=pct(sum(a,r=>r.p),sum(a,r=>n(r.t.pt)));
     return `<tr><td><b>${lab}</b></td><td>${pf}%${bar(pf,pf<90?'r':'')}</td><td>${pp}%${bar(pp,pp<90?'r':'')}</td><td class="rd">${sum(a,r=>r.gf)}</td><td class="rd">${sum(a,r=>r.gp)}</td></tr>`}).join('');
-  const mx=Math.max(1,nf,np,lf,lp,sum(R,r=>n(r.e.res)),sum(R,r=>n(r.e.hire)));
+  const mx=Math.max(1,nf,np,lf,lp,sum(R,r=>n(r.e.res)),sum(R,r=>n(r.e.hire)),sum(R,r=>n(r.e.lres)),sum(R,r=>n(r.e.lhire)));
   const bl=(l,v,c)=>`<div class="bl"><span>${l}</span>${bar(v/mx*100,c)}<span>${v}</span></div>`;
-  const rs=sum(R,r=>n(r.e.res)),hi=sum(R,r=>n(r.e.hire));
+  const rs=sum(R,r=>n(r.e.res)),hi=sum(R,r=>n(r.e.hire)),lrs=sum(R,r=>n(r.e.lres)),lhi=sum(R,r=>n(r.e.lhire));
   const gaps=A.map(r=>({n:r.name,f:r.gf,p:r.gp,g:r.gf+r.gp})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g);
   const top3=gaps.slice(0,3).map(x=>x.n).join('、')||'目前沒有缺口';
   const pn1=`<div class="pn"><h2>人力配置總覽</h2><table><thead><tr><th>管理單位</th><th>FT達成率</th><th>PT達成率</th><th style="text-align:center">FT缺口</th><th style="text-align:center">PT缺口</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
@@ -198,6 +199,7 @@ function dashHTML(){
    <div class="rr"><div class="t">新進</div><div>${bl('FT '+'',nf)}${bl('PT',np)}</div></div>
    <div class="rr"><div class="t">離職</div><div>${bl('FT',lf,'r')}${bl('PT',lp,'r')}</div></div>
    <div class="rr"><div class="t">外籍生</div><div>${bl('履歷',rs)}${bl('錄取',hi)}</div></div>
+   <div class="rr"><div class="t">在地生</div><div>${bl('履歷',lrs)}${bl('錄取',lhi)}</div></div>
    <div class="gn">待補最多餐廳：${top3}</div></div>`;
   const tr=GR.map(([gn,list])=>{const a=list.map(x=>by[x]);const tm=sum(a,r=>n(r.e.tm));const mo=Math.max(0,...a.map(r=>n(r.e.tmo)));
     return `<div class="tr"><span class="tg">${gn}</span><span>培訓 ${tm} 人${mo?' | 預計完成 '+mo+' 月':''}</span>${bar(tm?Math.min(100,tm*34):0)}</div>`}).join('');
@@ -237,12 +239,12 @@ function csv(name,rows){
 }
 const grpOf=nm=>{const o=ORG.find(x=>x.name===nm);return o?o.group:''};
 function exportWeek(){
-  csv('新竹區人力總表_'+wk+'.csv',[['統計週起始','管理單位','餐廳','本週狀態','人員目標','現有FT','FT目標','FT達成率%','FT缺口','現有PT','PT目標','PT達成率%','PT缺口','本週新進FT','本週新進PT','本週離職FT','本週離職PT','本週外籍生履歷','本週外籍生錄取','累計外籍生履歷','累計外籍生錄取','組長目標','現有組長','預計培訓組長(人)','預計完成月']]
-   .concat(calc(wk).map(r=>{const e=r.e,t=r.t||{};return[wk,grpOf(r.name),r.name,r.filled?'已填':'未填',t.tgt,r.f,t.ft,r.none?'':pct(r.f,n(t.ft)),r.gf,r.p,t.pt,r.none?'':pct(r.p,n(t.pt)),r.gp,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,r.res,r.hire,t.lead,t.cl,e.tm,e.tmo]})));
+  csv('新竹區人力總表_'+wk+'.csv',[['統計週起始','管理單位','餐廳','本週狀態','人員目標','現有FT','FT目標','FT達成率%','FT缺口','現有PT','PT目標','PT達成率%','PT缺口','本週新進FT','本週新進PT','本週離職FT','本週離職PT','本週外籍生履歷','本週外籍生錄取','累計外籍生履歷','累計外籍生錄取','本週在地生履歷','本週在地生錄取','累計在地生履歷','累計在地生錄取','組長目標','現有組長','預計培訓組長(人)','預計完成月']]
+   .concat(calc(wk).map(r=>{const e=r.e,t=r.t||{};return[wk,grpOf(r.name),r.name,r.filled?'已填':'未填',t.tgt,r.f,t.ft,r.none?'':pct(r.f,n(t.ft)),r.gf,r.p,t.pt,r.none?'':pct(r.p,n(t.pt)),r.gp,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,r.res,r.hire,e.lres,e.lhire,r.lres,r.lhire,t.lead,t.cl,e.tm,e.tmo]})));
 }
 function exportAll(){
-  const rows=[['週起始','管理單位','餐廳','新進FT','新進PT','離職FT','離職PT','外籍生履歷','外籍生錄取','預計培訓組長(人)','預計完成月']];
-  Object.keys(RD.weeks).sort().forEach(w=>ORG.forEach(o=>{const r=o.name;const e=RD.weeks[w][r];if(e)rows.push([w,grpOf(r),r,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,e.tm,e.tmo])}));
+  const rows=[['週起始','管理單位','餐廳','新進FT','新進PT','離職FT','離職PT','外籍生履歷','外籍生錄取','在地生履歷','在地生錄取','預計培訓組長(人)','預計完成月']];
+  Object.keys(RD.weeks).sort().forEach(w=>ORG.forEach(o=>{const r=o.name;const e=RD.weeks[w][r];if(e)rows.push([w,grpOf(r),r,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,e.lres,e.lhire,e.tm,e.tmo])}));
   csv('新竹區每週填報明細.csv',rows);
 }
 
