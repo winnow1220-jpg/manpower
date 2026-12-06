@@ -2,8 +2,9 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta id="vp" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>新竹區人力追蹤</title>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -19,7 +20,7 @@ body{margin:0;background:#FFF4E0;color:#3B1D14;font:500 15px/1.5 "Noto Sans TC",
 .btn{font:900 18px "Noto Sans TC",sans-serif;color:#fff;background:#D6192B;border:3px solid #3B1D14;border-radius:26px;box-shadow:0 5px 0 #3B1D14;min-height:56px;padding:0 20px;width:100%}
 .btn.dk{background:#3B1D14}.btn.lt{background:#fff;color:#3B1D14}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #3B1D14}
-.sel{font:900 15px "Noto Sans TC",sans-serif;color:#3B1D14;background:#FFE3A3;border:3px solid #3B1D14;border-radius:24px;padding:8px 12px;min-height:44px}
+.sel{font:900 16px "Noto Sans TC",sans-serif;color:#3B1D14;background:#FFE3A3;border:3px solid #3B1D14;border-radius:24px;padding:8px 12px;min-height:44px}
 h2{margin:0 0 10px;font-size:17px;font-weight:900}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .row:last-child{margin-bottom:0}
@@ -27,7 +28,7 @@ h2{margin:0 0 10px;font-size:17px;font-weight:900}
 .step{display:flex;align-items:center;gap:8px}
 .step button{width:44px;height:44px;border-radius:50%;border:3px solid #3B1D14;background:#F6B73C;font:900 22px "Noto Sans TC",sans-serif;color:#3B1D14;padding:0}
 .step input{width:56px;height:44px;text-align:center;border:3px solid #3B1D14;border-radius:14px;background:#FFF4E0;font:900 18px "Noto Sans TC",sans-serif;color:#3B1D14;padding:0}
-.in{width:100%;height:44px;border:3px solid #3B1D14;border-radius:14px;background:#FFF4E0;font:700 15px "Noto Sans TC",sans-serif;color:#3B1D14;padding:0 10px}
+.in{width:100%;height:44px;border:3px solid #3B1D14;border-radius:14px;background:#FFF4E0;font:700 16px "Noto Sans TC",sans-serif;color:#3B1D14;padding:0 10px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:3px solid #3B1D14;border-radius:26px;box-shadow:0 5px 0 #3B1D14;padding:16px 14px;min-height:132px;font-family:inherit;color:#3B1D14;text-align:left}
 .tile b{font-size:20px;font-weight:900}.tile small{font-size:13px}
@@ -50,75 +51,25 @@ td.n{color:#D6192B;font-weight:900}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
 
-.db{width:1680px;background:#f3f4f2;color:#1b2a21;font:500 16px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:22px 24px 26px}
-.db *{box-sizing:border-box}
-.db .dh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.db .dt{flex:1;text-align:center;padding-left:260px}
-.db h1{margin:0;font-size:40px;font-weight:900;letter-spacing:1px}
-.db .sub{display:flex;justify-content:center;align-items:center;gap:14px;color:#5b6a61;font-size:21px;margin-top:2px}
-.db .sub i{display:block;width:80px;height:2px;background:#157a3a}
-.db .dw{background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:12px 22px;font-weight:700;font-size:18px;white-space:nowrap}
-.db .k6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:14px}
-.db .kc{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.1);border-top:5px solid #157a3a;padding:14px 8px 12px;text-align:center}
-.db .kc.bad{border-top-color:#c5222a}
-.db .kc .l{font-size:21px;font-weight:700}
-.db .kc b{display:block;font-size:58px;font-weight:900;line-height:1.15;color:#157a3a}
-.db .kc.bad b{color:#c5222a}
-.db .kc .s{font-size:18px;color:#5b6a61}
-.db .r2{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:14px;margin-bottom:14px}
-.db .r3{display:grid;grid-template-columns:.95fr 1.4fr;gap:14px}
-.db .pn{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:18px 22px}
-.db .pn h2{margin:0 0 12px;font-size:26px;font-weight:900;color:#1b2a21}
-.db table{width:100%;border-collapse:collapse;font-size:18px}
-.db th{background:#eef1ee;text-align:left;padding:7px 8px;font-size:16px;color:#46564c}
-.db td{padding:10px 8px;border-bottom:1px solid #e3e8e3;vertical-align:middle}
-.db .bar{height:11px;background:#e1e6e1;border-radius:6px;overflow:hidden;margin-top:4px;min-width:90px}
-.db .bar i{display:block;height:100%;background:#1f9a47;border-radius:6px}
-.db .bar.r i{background:#c5222a}
-.db .rd{color:#c5222a;font-weight:900;font-size:24px;text-align:center}
-.db .rr{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e3e8e3}
-.db .rr .t{background:#eef1ee;border-radius:10px;text-align:center;padding:12px 0;font-weight:900;font-size:20px}
-.db .bl{display:grid;grid-template-columns:56px 1fr 30px;gap:8px;align-items:center;font-size:18px;font-weight:700}
-.db .bl .bar{margin:3px 0}
-.db .gn{background:#e4f2e8;color:#14532d;border-radius:10px;padding:10px 14px;font-weight:700;font-size:18px;margin-top:12px}
-.db .st3{display:grid;grid-template-columns:repeat(3,1fr);background:#e4f2e8;border-radius:12px;padding:10px 4px;margin-bottom:10px;text-align:center}
-.db .st3 span{display:block;font-size:17px;font-weight:700}
-.db .st3 b{font-size:40px;font-weight:900;color:#157a3a;line-height:1.2}
-.db .tr{display:grid;grid-template-columns:130px 1fr 150px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e8e3;font-size:18px;font-weight:700}
-.db .tr .tg{background:#e4f2e8;border-radius:9px;padding:6px 8px;text-align:center;font-weight:900}
-.db .tp{display:grid;grid-template-columns:44px 1fr 170px 100px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e8e3;font-size:21px;font-weight:700}
-.db .no{width:36px;height:36px;border-radius:50%;background:#fbe0e2;color:#c5222a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
-.db .no.a{background:#c5222a;color:#fff}
-.db .tp em{font-style:normal;color:#c5222a;font-weight:900}
-.db .bd{background:#c5222a;color:#fff;border-radius:14px;padding:3px 14px;font-size:16px;font-weight:700;text-align:center}
-.db .mp{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;padding:9px 0}
-.db .ck{width:28px;height:28px;border-radius:50%;background:#1f9a47;display:flex;align-items:center;justify-content:center;flex:none}
-.db .ai{background:#e4f2e8;border-radius:12px;padding:14px 18px;margin-top:12px;font-size:19px;font-weight:700;color:#14532d}
-.db .ai strong{font-weight:900;margin-right:12px;color:#157a3a}
-#ov{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.82);display:flex;flex-direction:column}
-#ov .bar2{display:flex;gap:10px;padding:calc(10px + env(safe-area-inset-top,0)) 12px 10px;background:#3B1D14}
-#ov .bar2 button{flex:1;font:900 16px "Noto Sans TC",sans-serif;border:3px solid #fff;border-radius:22px;min-height:46px;color:#fff;background:#D6192B}
-#ov .bar2 button.g{background:none}
-#ov .im{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;text-align:center}
-#ov img{width:100%;max-width:1680px;border-radius:8px;background:#fff}
-#ov p{color:#fff;font-size:13px;margin:8px 0 0}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const GR=[['Ac-avery',['新竹民生','新竹中正','新竹亞太','新竹竹東','竹北中華']],['Ac-Abby',['新竹湖口','新竹竹北','竹北自強','新竹新豐']],['獨立餐廳 1',['新竹光復']],['獨立餐廳 2',['新竹清大']]];
-const RS=GR.flatMap(g=>g[1]);
-const API='https://script.google.com/macros/s/AKfycbymfkL8yP-qlA1OIeQUnfIeJgDnE9B0KcQBNt9QJ-Z3paL-LTQJvAA_gNLPjgwtUpGk/exec';
-const KEY='mp_v3';
+const BUILTIN=[['Ac-avery',['新竹民生','新竹中正','新竹亞太','新竹竹東','竹北中華']],['Ac-Abby',['新竹湖口','新竹竹北','竹北自強','新竹新豐']],['獨立餐廳 1',['新竹光復']],['獨立餐廳 2',['新竹清大']]];
+let GR=BUILTIN,RS=GR.flatMap(g=>g[1]);
+function setOrg(list){const gs=[];list.forEach(x=>{if(gs.indexOf(x.group)<0)gs.push(x.group)});GR=gs.map(g=>[g,list.filter(x=>x.group===g).map(x=>x.name)]);RS=list.map(x=>x.name)}
+try{const c=JSON.parse(localStorage.getItem('mp_org')||'null');if(c&&c.length)setOrg(c)}catch(e){}
+const API='https://jjpluoomnfpdvhdqblgi.supabase.co';const SBK='sb_publishable_ETv7RNGFkcRW6kLB5tnrIA_qm9_4Ak2';
+const rpc=(fn,a)=>fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(r=>r.json());
+const KEY='mp_v4';
 let S={targets:{},weeks:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let me='';try{me=localStorage.getItem('mp_me3')||''}catch(e){}
 if(RS.indexOf(me)<0)me='';
 const online=()=>API.indexOf('https://')===0;
-const post=b=>online()?fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}):Promise.resolve();
+const post=b=>online()?(b.action==='target'?rpc('save_target',{p_name:b.name,d:b.d}):rpc('save_week',{p_name:b.name,p_wk:b.wk,d:b.d})).then(j=>{if(!j||!j.ok)throw 0}):Promise.resolve();
 const n=v=>Math.max(0,parseInt(v)||0);
 const pad=x=>String(x).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -148,7 +99,6 @@ function home(){
   <select class="sel" id="me" aria-label="選擇你的餐廳"><option value="">請選擇</option>${GR.map(([g,a])=>`<optgroup label="${g}">${a.map(r=>`<option${r===me?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select></div>
   ${me&&!t?'<div class="card" style="background:#FFE3A3">第一次使用，請先按「設定目標」。</div>':''}
   ${me?`<div class="tiles">${tl}</div>`:'<p class="hint">請先選擇你的餐廳，才能開始填寫。</p>'}
-  <button class="btn dk" data-go="report">區經理報告・匯出表格</button>
   <div style="display:flex;justify-content:center;align-items:center;gap:10px;padding-top:6px"><span style="font-weight:700;font-size:14px">今天也要加油喔！</span>${CH(54)}</div></div>`;
 }
 function target(){
@@ -168,107 +118,10 @@ function done(){
   <h1>${err?'儲存失敗':'儲存成功！'}</h1><p style="margin:0;font-size:16px;line-height:1.7">${err||okText}</p><div style="width:100%;margin-top:10px"><button class="btn" data-go="home">← 返回首頁</button></div></div>`;
 }
 
-function calc(k){return RS.map(name=>{const t=S.targets[name];const e0=(S.weeks[k]||{})[name];
-  const e=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,tm:0,tmo:''},e0||{});
-  if(!t)return{name,none:true,filled:!!e0,e};
-  let f=n(t.cft),p=n(t.cpt),res=0,hire=0;
-  for(const w in S.weeks){if(w>k)continue;const x=S.weeks[w][name];if(!x)continue;f+=n(x.rf)-n(x.lf);p+=n(x.rp)-n(x.lp);res+=n(x.res);hire+=n(x.hire)}
-  return{name,t,f,p,res,hire,filled:!!e0,e,gf:Math.max(0,n(t.ft)-f),gp:Math.max(0,n(t.pt)-p)}})}
-function report(){
-  const R=calc(wk),by={};R.forEach(r=>by[r.name]=r);const A=R.filter(r=>!r.none),filled=R.filter(r=>r.filled).length;
-  const g=GR.map(([gn,list])=>{const rows=list.map(nm=>{const r=by[nm];const tag=r.filled?'':' <span class="no">未填</span>';
-    return r.none?`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="no">—</td><td class="no">—</td></tr>`
-    :`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="n">${r.gf}</td><td class="n">${r.gp}</td></tr>`}).join('');
-    return `<div class="card"><div class="gt"><span>${gn}</span><em>${list.length} 家</em></div><table><thead><tr><th>餐廳</th><th>招募</th><th>離職</th><th>FT缺</th><th>PT缺</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join('');
-  const tr=R.filter(r=>n(r.e.tm)>0).map(r=>`<tr><td>${r.name}</td><td>${n(r.e.tm)}</td><td>${r.e.tmo?r.e.tmo+' 月':'—'}</td></tr>`).join('');
-  const noT=R.filter(r=>r.none).length;
-  return hdr('區經理報告','統計週期 '+range(wk),1)+`<div class="body">${weekPick()}
-  <div class="hint" style="text-align:center">本週已填 ${filled}／${RS.length} 家${noT?'｜'+noT+' 家尚未設定目標':''}</div>
-  <div class="sum"><div class="s"><b>${sum(R,r=>n(r.e.rf)+n(r.e.rp))}</b><span>招募</span></div><div class="s"><b>${sum(R,r=>n(r.e.lf)+n(r.e.lp))}</b><span>離職</span></div><div class="s"><b>${sum(A,r=>r.gf)}</b><span>FT缺</span></div><div class="s"><b>${sum(A,r=>r.gp)}</b><span>PT缺</span></div></div>
-  ${g}
-  <div class="card"><h2>外籍生招募</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="s" style="box-shadow:none"><b>${sum(R,r=>n(r.e.res))}</b><span>本週履歷</span></div><div class="s" style="box-shadow:none"><b style="color:#2E9E4F">${sum(R,r=>n(r.e.hire))}</b><span>本週錄取</span></div></div><div class="hint" style="margin-top:8px">累計履歷 ${sum(A,r=>r.res)} 份｜累計錄取 ${sum(A,r=>r.hire)} 人</div></div>
-  <div class="card"><h2>預計培訓組長</h2>${tr?`<table><thead><tr><th>餐廳</th><th>人數</th><th>預計完成</th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="hint" style="margin:0">本週沒有填寫培訓計劃。</p>'}</div>
-  <button class="btn" data-ex="3">產生儀表板圖片（可下載）</button><button class="btn dk" data-ex="1">下載本週總表（Excel 可開）</button><button class="btn lt" data-ex="2">下載全部週明細</button></div>`;
-}
-
-const fullRange=k=>{const a=new Date(k+'T00:00:00'),b=new Date(a);b.setDate(b.getDate()+6);const f=d=>d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate());return f(a)+' – '+f(b)};
-function dashHTML(){
-  const R=calc(wk),A=R.filter(r=>!r.none);
-  const by={};R.forEach(r=>by[r.name]=r);
-  const tFT=sum(A,r=>n(r.t.ft)),tPT=sum(A,r=>n(r.t.pt)),cF=sum(A,r=>r.f),cP=sum(A,r=>r.p);
-  const nf=sum(R,r=>n(r.e.rf)),np=sum(R,r=>n(r.e.rp)),lf=sum(R,r=>n(r.e.lf)),lp=sum(R,r=>n(r.e.lp));
-  const kc=(c,l,v,s)=>`<div class="kc ${c}"><div class="l">${l}</div><b>${v}</b><div class="s">${s}</div></div>`;
-  const kp=kc('','FT達成率',pct(cF,tFT)+'%','編制 '+tFT+' | 現有 '+cF)+kc('','PT達成率',pct(cP,tPT)+'%','編制 '+tPT+' | 現有 '+cP)
-   +kc('bad','FT缺口',sum(A,r=>r.gf)+'人','本週待補')+kc('bad','PT缺口',sum(A,r=>r.gp)+'人','本週待補')
-   +kc('','本週新進',nf+np,'FT '+nf+' | PT '+np)+kc('bad','本週離職',lf+lp,'FT '+lf+' | PT '+lp);
-  const bar=(v,c)=>`<div class="bar ${c||''}"><i style="width:${Math.min(100,v)}%"></i></div>`;
-  const gRows=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);
-    const lab=gn+'（'+list.length+'家）';
-    if(!a.length)return `<tr><td><b>${lab}</b></td><td colspan="4" style="color:#8a978f">尚未設定目標</td></tr>`;
-    const pf=pct(sum(a,r=>r.f),sum(a,r=>n(r.t.ft))),pp=pct(sum(a,r=>r.p),sum(a,r=>n(r.t.pt)));
-    return `<tr><td><b>${lab}</b></td><td>${pf}%${bar(pf,pf<90?'r':'')}</td><td>${pp}%${bar(pp,pp<90?'r':'')}</td><td class="rd">${sum(a,r=>r.gf)}</td><td class="rd">${sum(a,r=>r.gp)}</td></tr>`}).join('');
-  const mx=Math.max(1,nf,np,lf,lp,sum(R,r=>n(r.e.res)),sum(R,r=>n(r.e.hire)));
-  const bl=(l,v,c)=>`<div class="bl"><span>${l}</span>${bar(v/mx*100,c)}<span>${v}</span></div>`;
-  const rs=sum(R,r=>n(r.e.res)),hi=sum(R,r=>n(r.e.hire));
-  const gaps=A.map(r=>({n:r.name,f:r.gf,p:r.gp,g:r.gf+r.gp})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g);
-  const top3=gaps.slice(0,3).map(x=>x.n).join('、')||'目前沒有缺口';
-  const pn1=`<div class="pn"><h2>人力配置總覽</h2><table><thead><tr><th>管理單位</th><th>FT達成率</th><th>PT達成率</th><th style="text-align:center">FT缺口</th><th style="text-align:center">PT缺口</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
-  const pn2=`<div class="pn"><h2>招募狀況（本週）</h2>
-   <div class="rr"><div class="t">新進</div><div>${bl('FT '+'',nf)}${bl('PT',np)}</div></div>
-   <div class="rr"><div class="t">離職</div><div>${bl('FT',lf,'r')}${bl('PT',lp,'r')}</div></div>
-   <div class="rr"><div class="t">外籍生</div><div>${bl('履歷',rs)}${bl('錄取',hi)}</div></div>
-   <div class="gn">待補最多餐廳：${top3}</div></div>`;
-  const tr=GR.map(([gn,list])=>{const a=list.map(x=>by[x]);const tm=sum(a,r=>n(r.e.tm));const mo=Math.max(0,...a.map(r=>n(r.e.tmo)));
-    return `<div class="tr"><span class="tg">${gn}</span><span>培訓 ${tm} 人${mo?' | 預計完成 '+mo+' 月':''}</span>${bar(tm?Math.min(100,tm*34):0)}</div>`}).join('');
-  const pn3=`<div class="pn"><h2>組長培訓計劃</h2><div class="st3"><div><span>現有組長</span><b>${sum(A,r=>n(r.t.cl))}人</b></div><div><span>組長目標</span><b>${sum(A,r=>n(r.t.lead))}人</b></div><div><span>預計培訓</span><b>${sum(R,r=>n(r.e.tm))}人</b></div></div>${tr}</div>`;
-  const tp=gaps.length?gaps.slice(0,5).map((x,i)=>`<div class="tp"><span class="no ${i<2?'a':''}">${i+1}</span><span>${x.n}</span><span>FT <em>-${x.f}</em> | PT <em>-${x.p}</em></span>${i<2?'<span class="bd">缺口最大</span>':'<span></span>'}</div>`).join(''):'<p style="font-size:20px;font-weight:700;color:#157a3a">目前沒有缺口，人力已達標。</p>';
-  const gg=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);return{gn,p:sum(a,r=>r.gp),f:sum(a,r=>r.gf)}}).sort((a,b)=>(b.p+b.f)-(a.p+a.f))[0];
-  const insight=gg&&(gg.p+gg.f)>0?`本週 ${gg.gn} 缺口較高（FT ${gg.f}、PT ${gg.p}），建議優先補足人力，並同步追蹤組長培育進度。`:'本週各單位人力皆已達標，持續追蹤離職狀況與組長培育進度。';
-  const ck='<span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-  const mp=['優先補足 FT / PT 缺口較大餐廳','追蹤新進報到與離職補實進度','依尖峰時段檢視跨店支援配置','推動組長養成，建立人才梯隊'].map(t=>`<div class="mp">${ck}<span>${t}</span></div>`).join('');
-  const filled=R.filter(r=>r.filled).length;
-  return `<div class="db"><div class="dh"><div class="dt"><h1>新竹區｜每週人力配置追蹤儀表板</h1><div class="sub"><i></i>Manpower Dashboard (Weekly Report)<i></i></div></div><div class="dw">統計週期　${fullRange(wk)}<div style="font-size:14px;color:#5b6a61;font-weight:500;text-align:right">本週已填 ${filled}／${RS.length} 家</div></div></div>
-  <div class="k6">${kp}</div><div class="r2">${pn1}${pn2}${pn3}</div>
-  <div class="r3"><div class="pn"><h2>缺口異常餐廳 TOP 5</h2>${tp}</div><div class="pn"><h2>本週管理重點 / 下週行動</h2>${mp}<div class="ai"><strong>本週重點</strong>${insight}</div></div></div></div>`;
-}
-function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
-async function makeImage(btn){
-  if(!window.html2canvas){alert('圖片工具載入失敗，請確認網路後重新整理頁面。也可以先下載 Excel 表格。');return}
-  const old=btn.textContent;btn.textContent='產生中…';btn.disabled=true;
-  const host=document.createElement('div');host.style.cssText='position:absolute;left:-20000px;top:0;width:1680px';host.innerHTML=dashHTML();document.body.appendChild(host);
-  try{
-    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const c=await html2canvas(host.firstElementChild,{scale:1.5,backgroundColor:'#f3f4f2',useCORS:true});
-    const url=c.toDataURL('image/png');
-    const ov=document.createElement('div');ov.id='ov';
-    ov.innerHTML=`<div class="bar2"><button data-ovdl>下載圖片</button><button class="g" data-ovx>關閉</button></div><div class="im"><img alt="新竹區每週人力配置追蹤儀表板" src="${url}"><p>手機可長按圖片儲存，或雙指放大查看。</p></div>`;
-    ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-      if(b.hasAttribute('data-ovx'))ov.remove();
-      else c.toBlob(bl=>dlBlob(bl,'新竹區人力儀表板_'+wk+'.png'),'image/png')});
-    document.body.appendChild(ov);
-  }catch(e){alert('產生圖片失敗，請重試，或先下載 Excel 表格。')}
-  host.remove();btn.textContent=old;btn.disabled=false;
-}
-
-function csv(name,rows){
-  const t='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
-}
-const grpOf=nm=>GR.find(g=>g[1].indexOf(nm)>=0)[0];
-function exportWeek(){
-  csv('新竹區人力總表_'+wk+'.csv',[['統計週起始','管理單位','餐廳','本週狀態','人員目標','現有FT','FT目標','FT達成率%','FT缺口','現有PT','PT目標','PT達成率%','PT缺口','本週新進FT','本週新進PT','本週離職FT','本週離職PT','本週外籍生履歷','本週外籍生錄取','累計外籍生履歷','累計外籍生錄取','組長目標','現有組長','預計培訓組長(人)','預計完成月']]
-   .concat(calc(wk).map(r=>{const e=r.e,t=r.t||{};return[wk,grpOf(r.name),r.name,r.filled?'已填':'未填',t.tgt,r.f,t.ft,r.none?'':pct(r.f,n(t.ft)),r.gf,r.p,t.pt,r.none?'':pct(r.p,n(t.pt)),r.gp,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,r.res,r.hire,t.lead,t.cl,e.tm,e.tmo]})));
-}
-function exportAll(){
-  const rows=[['週起始','管理單位','餐廳','新進FT','新進PT','離職FT','離職PT','外籍生履歷','外籍生錄取','預計培訓組長(人)','預計完成月']];
-  Object.keys(S.weeks).sort().forEach(w=>RS.forEach(r=>{const e=S.weeks[w][r];if(e)rows.push([w,grpOf(r),r,e.rf,e.rp,e.lf,e.lp,e.res,e.hire,e.tm,e.tmo])}));
-  csv('新竹區每週填報明細.csv',rows);
-}
-
-const V={home,target,week,foreign,train,done,report};
+const V={home,target,week,foreign,train,done};
 const app=document.getElementById('app');
 function render(){app.innerHTML=V[page]();window.scrollTo(0,0)}
-const soft=()=>{const a=document.activeElement;if((page==='home'||page==='report')&&(!a||!/INPUT|SELECT/.test(a.tagName))){const y=window.scrollY;app.innerHTML=V[page]();window.scrollTo(0,y)}};
+const soft=()=>{const a=document.activeElement;if(page==='home'&&(!a||!/INPUT|SELECT/.test(a.tagName))){const y=window.scrollY;app.innerHTML=V[page]();window.scrollTo(0,y)}};
 function readForm(){const o={};document.querySelectorAll('#pg [data-k]').forEach(i=>{o[i.dataset.k]=i.dataset.k==='tmo'?i.value:n(i.value)});return o}
 function finish(p,text){err='';msg='';okText=text;page='done';render()}
 function fail(){err='網路不穩，請回上一頁再按一次儲存。';page='done';render()}
@@ -276,7 +129,6 @@ app.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.d){const i=t.parentNode.querySelector('input');i.value=Math.max(0,n(i.value)+Number(t.dataset.d))}
   else if(t.dataset.go){msg=err='';page=t.dataset.go;render()}
-  else if(t.dataset.ex){t.dataset.ex==='3'?makeImage(t):t.dataset.ex==='1'?exportWeek():exportAll()}
   else if(t.dataset.save==='target'){const d=readForm();if(d.ft+d.pt===0){err='請至少填 FT 或 PT 目標。';render();return}
     S.targets[me]=d;keep();err='';post({action:'target',name:me,d}).then(()=>finish('home',me+' 的目標已儲存。')).catch(fail)}
   else if(t.dataset.save){const d=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,tm:0,tmo:''},rec(),readForm());
@@ -284,13 +136,23 @@ app.addEventListener('click',e=>{
     post({action:'week',wk,name:me,d}).then(()=>finish('home',me+' 本週（'+range(wk)+'）的資料已送給區經理，辛苦了！')).catch(fail)}
 });
 app.addEventListener('change',e=>{
-  if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('mp_me3',me)}catch(x){}render()}
+  if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('mp_me3',me)}catch(x){}render();pull()}
   else if(e.target.id==='wd'&&e.target.value){wk=iso(monday(e.target.value));render()}
 });
 async function pull(){
-  try{const j=await (await fetch(API)).json();S.targets=j.targets||{};S.weeks=j.weeks||{};keep();soft()}catch(e){}
+  if(!me)return;
+  try{const j=await rpc('get_mine',{p_name:me});
+    if(j.targets&&j.targets[me])S.targets[me]=j.targets[me];
+    for(const w in (j.weeks||{})){(S.weeks[w]=S.weeks[w]||{})[me]=j.weeks[w][me]}
+    keep();soft()}catch(e){}
 }
-if(online()){pull();setInterval(pull,30000)}
+async function pullOrg(){
+  try{const j=await rpc('get_org');
+    if(j.org&&j.org.length){setOrg(j.org);try{localStorage.setItem('mp_org',JSON.stringify(j.org))}catch(e){}
+      if(RS.indexOf(me)<0){me='';try{localStorage.setItem('mp_me3','')}catch(e){}}
+      soft()}}catch(e){}
+}
+if(online()){pullOrg();pull();setInterval(pull,30000)}
 render();
 </script>
 </body>

@@ -118,7 +118,8 @@ function setOrg(list){
   GR=gs.map(g=>[g,act.filter(x=>x.group===g).map(x=>x.name)]);RS=act.map(x=>x.name);
 }
 setOrg([['新竹民生','Ac-avery'],['新竹中正','Ac-avery'],['新竹亞太','Ac-avery'],['新竹竹東','Ac-avery'],['竹北中華','Ac-avery'],['新竹湖口','Ac-Abby'],['新竹竹北','Ac-Abby'],['竹北自強','Ac-Abby'],['新竹新豐','Ac-Abby'],['新竹光復','獨立餐廳 1'],['新竹清大','獨立餐廳 2']].map(([name,group])=>({name,group})));
-const API='https://script.google.com/macros/s/AKfycbymfkL8yP-qlA1OIeQUnfIeJgDnE9B0KcQBNt9QJ-Z3paL-LTQJvAA_gNLPjgwtUpGk/exec';
+const API='https://jjpluoomnfpdvhdqblgi.supabase.co';const SBK='sb_publishable_ETv7RNGFkcRW6kLB5tnrIA_qm9_4Ak2';
+const rpc=(fn,a)=>fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(r=>r.json());
 const KEY='mp_v4';
 let S={targets:{},weeks:{}};
 let RD={targets:{},weeks:{}},PW='';
@@ -127,7 +128,7 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let me='';try{me=localStorage.getItem('mp_me3')||''}catch(e){}
 if(RS.indexOf(me)<0)me='';
 const online=()=>API.indexOf('https://')===0;
-const post=b=>online()?fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}):Promise.resolve();
+
 const n=v=>Math.max(0,parseInt(v)||0);
 const pad=x=>String(x).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -250,7 +251,7 @@ function login(){return hdr('區經理報告','請輸入密碼',0)+`<div class="
 async function loadReport(pw){
   if(!online()){err='尚未連上雲端，無法登入。';return false}
   try{
-    const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'report',pw})});
+    const r={json:()=>rpc('admin_report',{p_pw:pw})};
     const j=await r.json();
     if(j.ok){RD={targets:j.data.targets||{},weeks:j.data.weeks||{}};if(j.org&&j.org.length)setOrg(j.org);PW=pw;err='';return true}
     err=j.error==='locked'?'嘗試次數太多，請 10 分鐘後再試。':'密碼不對，請再試一次。';return false
@@ -281,7 +282,7 @@ function orgView(){
 function rerender(){const y=window.scrollY;app.innerHTML=V[page]();window.scrollTo(0,y)}
 async function saveOrg(){
   try{
-    const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'org_save',pw:PW,org:DR.list.map(x=>({name:x.name,group:x.group,active:x.active}))})});
+    const r={json:()=>rpc('admin_org_save',{p_pw:PW,p_org:DR.list.map(x=>({name:x.name,group:x.group,active:x.active}))})};
     const j=await r.json();
     if(j.ok){setOrg(j.org);DR=null;msg='組織異動已儲存，馬上生效。';err='';page='report';render();return}
     DR.note=j.error==='locked'?'嘗試次數太多，請 10 分鐘後再試。':j.error==='bad password'?'密碼已失效，請回報告頁重新登入。':'儲存失敗（'+j.error+'）。';
