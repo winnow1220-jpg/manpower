@@ -112,10 +112,11 @@ function target(){
 const rec=()=>(S.weeks[wk]||{})[me]||{};
 function week(){const d=rec();return hdr('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}</div><button class="btn" data-save="week">送出本週填報</button>${stat()}</div>`}
 function foreign(){const d=rec();return hdr('外籍生／在地生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><div class="card"><h2>在地生</h2>${st('lres','收到履歷（份）',d.lres)}${st('lhire','錄取人數',d.lhire)}</div><button class="btn" data-save="foreign">送出外籍生／在地生資料</button>${stat()}</div>`}
-let TN=[];
-const namesHTML=c=>{let h='';for(let i=0;i<c;i++)h+=`<div class="row"><span>第 ${i+1} 位</span><input class="in" style="width:190px" type="text" maxlength="10" placeholder="姓名" data-tn="${i}" value="${(TN[i]||'').replace(/[<>&"'`\\]/g,'')}" aria-label="第 ${i+1} 位培訓人員姓名" autocomplete="off"></div>`;return h?h+'<div class="hint" id="tnerr" style="color:#D6192B;font-weight:700"></div>':''};
+let TN=[],TNM=[];
+const monthOpts=v=>'<option value="">月份</option>'+[...Array(12)].map((_,i)=>`<option value="${i+1}"${Number(v)===i+1?' selected':''}>${i+1} 月</option>`).join('');
+const namesHTML=c=>{let h='';for(let i=0;i<c;i++)h+=`<div class="row"><span>第 ${i+1} 位</span><div style="display:flex;gap:6px"><input class="in" style="width:116px" type="text" maxlength="10" placeholder="姓名" data-tn="${i}" value="${(TN[i]||'').replace(/[<>&"'`\\]/g,'')}" aria-label="第 ${i+1} 位培訓人員姓名" autocomplete="off"><select class="sel" style="width:92px;border-radius:14px;background:#FFF4E0;padding:6px 4px;text-align:center" data-tm="${i}" aria-label="第 ${i+1} 位預計完成月份">${monthOpts(TNM[i])}</select></div></div>`;return h?h+'<div class="hint" id="tnerr" style="color:#D6192B;font-weight:700"></div>':''};
 function refreshNames(){const inp=document.querySelector('#pg [data-k="tm"]');if(!inp)return;let c=n(inp.value);if(c>10){c=10;inp.value=10}const b=document.getElementById('tnbox');if(b)b.innerHTML=namesHTML(c)}
-function train(){const d=rec();TN=Array.isArray(d.tn)?d.tn.slice():[];return hdr('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div id="tnbox">${namesHTML(Math.min(10,n(d.tm)))}</div><div class="row"><span>預計完成月份</span><select class="sel" style="border-radius:14px;background:#FFF4E0" data-k="tmo" aria-label="預計完成月份"><option value="">—</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}"${d.tmo==i+1?' selected':''}>${i+1} 月</option>`).join('')}</select></div></div><button class="btn" data-save="train">送出培訓計劃</button>${stat()}</div>`}
+function train(){const d=rec();TN=Array.isArray(d.tn)?d.tn.slice():[];TNM=Array.isArray(d.tnm)&&d.tnm.length?d.tnm.slice():TN.map(()=>d.tmo?Number(d.tmo):'');return hdr('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div id="tnbox">${namesHTML(Math.min(10,n(d.tm)))}</div></div><button class="btn" data-save="train">送出培訓計劃</button>${stat()}</div>`}
 function done(){
   const cf=[[40,60,16,'50%','#F6B73C'],[300,90,14,'4px','#D6192B'],[70,200,12,'4px','#F6B73C'],[320,240,16,'50%','#D6192B'],[110,40,12,'4px','#D6192B'],[250,40,14,'50%','#F6B73C']].map(([x,y,s,r,c])=>`<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:${r};background:${c}"></span>`).join('');
   return `<div class="ok" style="position:relative;overflow:hidden">${cf}<div class="pop" style="width:200px;height:200px;border-radius:50%;background:#FFE3A3;border:3px solid #3B1D14;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #3B1D14;overflow:hidden">${err?BK(150):'<img src="img/kun_tart.png" alt="" style="width:190px;height:auto">'}</div>
@@ -137,14 +138,15 @@ app.addEventListener('click',e=>{
   else if(t.dataset.save==='target'){const d=readForm();if(d.ft+d.pt===0){err='請至少填 FT 或訓練員目標。';render();return}
     S.targets[me]=d;keep();err='';post({action:'target',name:me,d}).then(()=>finish('home',me+' 的目標已儲存。')).catch(fail)}
   else if(t.dataset.save){const d=Object.assign({rf:0,rp:0,lf:0,lp:0,res:0,hire:0,lres:0,lhire:0,tm:0,tmo:''},rec(),readForm());
-    if(t.dataset.save==='train'){const c=Math.min(10,d.tm),nm=TN.slice(0,c).map(x=>(x||'').trim());
-      if(nm.length<c||nm.some(x=>!/^[^<>&"'`\\]{1,10}$/.test(x))){const el=document.getElementById('tnerr');if(el){el.textContent='請把 '+c+' 位培訓人員的姓名都填好（1～10 個字，不能有 < > & 引號）。';el.scrollIntoView({block:'center'})}return}
-      d.tm=c;d.tn=nm}
+    if(t.dataset.save==='train'){const c=Math.min(10,d.tm),nm=TN.slice(0,c).map(x=>(x||'').trim()),mm=[...Array(c)].map((_,i)=>Number(TNM[i])||0);
+      if(nm.length<c||nm.some(x=>!/^[^<>&"'`\\]{1,10}$/.test(x))||mm.some(x=>x<1||x>12)){const el=document.getElementById('tnerr');if(el){el.textContent='請把 '+c+' 位培訓人員的姓名和預計完成月份都填好（姓名 1～10 個字，不能有 < > & 引號）。';el.scrollIntoView({block:'center'})}return}
+      d.tm=c;d.tn=nm;d.tnm=mm;d.tmo=c?Math.max(...mm):''}
     (S.weeks[wk]=S.weeks[wk]||{})[me]=d;keep();err='';
     post({action:'week',wk,name:me,d}).then(()=>finish('home',me+' 本週（'+range(wk)+'）的資料已送給區經理，辛苦了！')).catch(fail)}
 });
 app.addEventListener('input',e=>{const x=e.target;if(x.dataset&&x.dataset.tn!==undefined){TN[Number(x.dataset.tn)]=x.value;const el=document.getElementById('tnerr');if(el)el.textContent=''}else if(x.dataset&&x.dataset.k==='tm')refreshNames()});
 app.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.tm!==undefined){TNM[Number(e.target.dataset.tm)]=e.target.value;const el=document.getElementById('tnerr');if(el)el.textContent='';return}
   if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('mp_me3',me)}catch(x){}render();pull()}
   else if(e.target.id==='wd'&&e.target.value){wk=iso(monday(e.target.value));render()}
 });
