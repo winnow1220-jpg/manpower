@@ -100,8 +100,8 @@ function home(){
   <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">你的餐廳</span>
   <select class="sel" id="me" aria-label="選擇你的餐廳"><option value="">請選擇</option>${GR.map(([g,a])=>`<optgroup label="${g}">${a.map(r=>`<option${r===me?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select></div>
   ${me&&!t?'<div class="card" style="background:#FFE3A3">第一次使用，請先按「設定目標」。</div>':''}
-  ${me?`<div class="tiles">${tl}</div>`:'<p class="hint">請先選擇你的餐廳，才能開始填寫。</p>'}
-  <div style="display:flex;justify-content:center;align-items:center;gap:10px;padding-top:6px"><span style="font-weight:700;font-size:14px">今天也要加油喔！</span>${CH(54)}</div></div>`;
+  ${me?`<div class="tiles">${tl}</div>`:'<p class="hint">請先選擇你的餐廳，才能開始填寫。</p><div style="text-align:center"><img src="img/kun_picnic.png" alt="" width="230" height="230" style="max-width:70%;height:auto"></div>'}
+  ${me?`<div style="display:flex;justify-content:center;align-items:flex-end;gap:6px;padding-top:4px"><img src="img/kun_thumb.png" alt="" width="120" height="128" style="width:120px;height:auto"><span style="font-weight:900;font-size:16px;padding-bottom:26px">今天也要加油喔！</span></div>`:''}</div>`;
 }
 function target(){
   const t=S.targets[me]||{};
@@ -115,7 +115,7 @@ function foreign(){const d=rec();return hdr('外籍生／在地生招募',me,1)+
 function train(){const d=rec();return hdr('預計培訓組長',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>培訓計劃</h2>${st('tm','預計培訓（人）',d.tm)}<div class="row"><span>預計完成月份</span><select class="sel" style="border-radius:14px;background:#FFF4E0" data-k="tmo" aria-label="預計完成月份"><option value="">—</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}"${d.tmo==i+1?' selected':''}>${i+1} 月</option>`).join('')}</select></div></div><button class="btn" data-save="train">送出培訓計劃</button>${stat()}</div>`}
 function done(){
   const cf=[[40,60,16,'50%','#F6B73C'],[300,90,14,'4px','#D6192B'],[70,200,12,'4px','#F6B73C'],[320,240,16,'50%','#D6192B'],[110,40,12,'4px','#D6192B'],[250,40,14,'50%','#F6B73C']].map(([x,y,s,r,c])=>`<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:${r};background:${c}"></span>`).join('');
-  return `<div class="ok" style="position:relative;overflow:hidden">${cf}<div class="pop" style="width:200px;height:200px;border-radius:50%;background:#FFE3A3;border:3px solid #3B1D14;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #3B1D14">${BK(150)}</div>
+  return `<div class="ok" style="position:relative;overflow:hidden">${cf}<div class="pop" style="width:200px;height:200px;border-radius:50%;background:#FFE3A3;border:3px solid #3B1D14;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #3B1D14;overflow:hidden">${err?BK(150):'<img src="img/kun_tart.png" alt="" style="width:190px;height:auto">'}</div>
   <div style="width:60px;height:60px;border-radius:50%;background:#2E9E4F;border:3px solid #3B1D14;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h1>${err?'儲存失敗':'儲存成功！'}</h1><p style="margin:0;font-size:16px;line-height:1.7">${err||okText}</p><div style="width:100%;margin-top:10px"><button class="btn" data-go="home">← 返回首頁</button></div></div>`;
 }
