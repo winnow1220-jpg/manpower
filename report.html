@@ -95,7 +95,7 @@ td.n{color:#D6192B;font-weight:900}
 .db .st3 b{font-size:40px;font-weight:900;color:#157a3a;line-height:1.2}
 .db .tr{display:grid;grid-template-columns:130px 1fr 150px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e8e3;font-size:18px;font-weight:700}
 .db .tr .tg{background:#e4f2e8;border-radius:9px;padding:6px 8px;text-align:center;font-weight:900}
-.db .tp{display:grid;grid-template-columns:44px 1fr 170px 100px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e8e3;font-size:21px;font-weight:700}
+.db .tp{display:grid;grid-template-columns:44px 1fr 250px 100px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e8e3;font-size:21px;font-weight:700}
 .db .no{width:36px;height:36px;border-radius:50%;background:#fbe0e2;color:#c5222a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
 .db .no.a{background:#c5222a;color:#fff}
 .db .tp em{font-style:normal;color:#c5222a;font-weight:900}
@@ -228,7 +228,7 @@ function dashHTML(){
   const tr=GR.map(([gn,list])=>{const a=list.map(x=>by[x]);const tm=sum(a,r=>n(r.e.tm));const mo=Math.max(0,...a.map(r=>n(r.e.tmo)));const nms=a.map(r=>tnList(r.e,esc)).filter(Boolean).join('、');
     return `<div class="tr"><span class="tg">${gn}</span><span>培訓 ${tm} 人${mo?' | 預計完成 '+mo+' 月':''}${nms?`<br><small style="font-size:15px;font-weight:500;color:#3d5a4a">${nms}</small>`:''}</span>${bar(tm?Math.min(100,tm*34):0)}</div>`}).join('');
   const pn3=`<div class="pn"><h2>組長培訓計劃</h2><div class="st3"><div><span>現有組長</span><b>${sum(A,r=>n(r.t.cl))}人</b></div><div><span>組長目標</span><b>${sum(A,r=>n(r.t.lead))}人</b></div><div><span>預計培訓</span><b>${sum(R,r=>n(r.e.tm))}人</b></div></div>${tr}</div>`;
-  const tp=gaps.length?gaps.slice(0,5).map((x,i)=>`<div class="tp"><span class="no ${i<2?'a':''}">${i+1}</span><span>${x.n}</span><span>FT <em>-${x.f}</em> | 訓練員 <em>-${x.p}</em></span>${i<2?'<span class="bd">缺口最大</span>':'<span></span>'}</div>`).join(''):'<p style="font-size:20px;font-weight:700;color:#157a3a">目前沒有缺口，人力已達標。</p>';
+  const tp=gaps.length?gaps.slice(0,5).map((x,i)=>`<div class="tp"><span class="no ${i<2?'a':''}">${i+1}</span><span>${x.n}</span><span style="white-space:nowrap">缺FT <em>${x.f}</em>人｜缺PT <em>${x.p}</em>人</span>${i<2?'<span class="bd">缺口最大</span>':'<span></span>'}</div>`).join(''):'<p style="font-size:20px;font-weight:700;color:#157a3a">目前沒有缺口，人力已達標。</p>';
   const gg=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);return{gn,p:sum(a,r=>r.gp),f:sum(a,r=>r.gf)}}).sort((a,b)=>(b.p+b.f)-(a.p+a.f))[0];
   const insight=gg&&(gg.p+gg.f)>0?`${U} ${gg.gn} 缺口較高（FT ${gg.f}、訓練員 ${gg.p}），建議優先補足人力，並同步追蹤組長培育進度。`:U+'各單位人力皆已達標，持續追蹤離職狀況與組長培育進度。';
   const ck='<span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
