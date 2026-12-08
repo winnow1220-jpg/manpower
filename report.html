@@ -68,7 +68,7 @@ td.n{color:#D6192B;font-weight:900}
 .db .kc b{display:block;font-size:58px;font-weight:900;line-height:1.15;color:#157a3a}
 .db .kc.bad b{color:#c5222a}
 .db .kc .s{font-size:18px;color:#5b6a61}
-.db .r2{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.db .r2{display:grid;grid-template-columns:1.12fr 1.4fr 1fr;gap:14px;margin-bottom:14px}
 .db .r3{display:grid;grid-template-columns:.95fr 1.4fr;gap:14px}
 .db .pn{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:18px 22px}
 .db .pn h2{margin:0 0 12px;font-size:26px;font-weight:900;color:#1b2a21}
@@ -83,6 +83,12 @@ td.n{color:#D6192B;font-weight:900}
 .db .rr .t{background:#eef1ee;border-radius:10px;text-align:center;padding:12px 0;font-weight:900;font-size:20px}
 .db .bl{display:grid;grid-template-columns:56px 1fr 30px;gap:8px;align-items:center;font-size:18px;font-weight:700}
 .db .bl .bar{margin:3px 0}
+.db .rn{margin-top:8px;display:grid;gap:6px}
+.db .cr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.db .cr em{font-style:normal;font-weight:900;font-size:14px;color:#6b7a70;min-width:38px}
+.db .chip{background:#eaf3ec;color:#14532d;border-radius:999px;padding:3px 11px;font-size:15px;font-weight:700;white-space:nowrap}
+.db .chip.r{background:#fbe9e9;color:#8f1d1d}.db .chip b{font-weight:900}
+.db .nc{color:#9aa7a0;font-size:15px}
 .db .gn{background:#e4f2e8;color:#14532d;border-radius:10px;padding:10px 14px;font-weight:700;font-size:18px;margin-top:12px}
 .db .st3{display:grid;grid-template-columns:repeat(3,1fr);background:#e4f2e8;border-radius:12px;padding:10px 4px;margin-bottom:10px;text-align:center}
 .db .st3 span{display:block;font-size:17px;font-weight:700}
@@ -206,16 +212,18 @@ function dashHTML(){
     const pf=pct(sum(a,r=>r.f),sum(a,r=>n(r.t.ft))),pp=pct(sum(a,r=>r.p),sum(a,r=>n(r.t.pt)));
     return `<tr><td><b>${lab}</b></td><td>${pf}%${bar(pf,pf<90?'r':'')}</td><td>${pp}%${bar(pp,pp<90?'r':'')}</td><td class="rd">${sum(a,r=>r.gf)}</td><td class="rd">${sum(a,r=>r.gp)}</td><td style="text-align:center;font-size:13px;line-height:1.35">PT ${sum(a,r=>n(r.t.cpt2))}<br>組長 ${sum(a,r=>n(r.t.cl2))}</td></tr>`}).join('');
   const mx=Math.max(1,nf,np,lf,lp,sum(R,r=>n(r.e.res)),sum(R,r=>n(r.e.hire)),sum(R,r=>n(r.e.lres)),sum(R,r=>n(r.e.lhire)));
+  const cr=(lab,f,cls)=>{const a=R.filter(r=>n(r.e[f])>0).map(r=>`<span class="chip ${cls||''}">${esc(r.name)} <b>${n(r.e[f])}</b></span>`);return `<div class="cr"><em>${lab}</em>${a.length?a.join(''):'<span class="nc">—</span>'}</div>`};
+  const rn=(a,b,c)=>`<div class="rn">${cr('履歷',a,c)}${cr('錄取',b,c)}</div>`;
   const bl=(l,v,c)=>`<div class="bl"><span>${l}</span>${bar(v/mx*100,c)}<span>${v}</span></div>`;
   const rs=sum(R,r=>n(r.e.res)),hi=sum(R,r=>n(r.e.hire)),lrs=sum(R,r=>n(r.e.lres)),lhi=sum(R,r=>n(r.e.lhire));
   const gaps=A.map(r=>({n:r.name,f:r.gf,p:r.gp,g:r.gf+r.gp})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g);
   const top3=gaps.slice(0,3).map(x=>x.n).join('、')||'目前沒有缺口';
   const pn1=`<div class="pn"><h2>人力配置總覽</h2><table class="ov"><thead><tr><th>管理單位</th><th>FT達成率</th><th>訓練員達成</th><th style="text-align:center">FT缺口</th><th style="text-align:center">訓練員缺口</th><th style="text-align:center">扣低工</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
   const pn2=`<div class="pn"><h2>招募狀況（${U}）</h2>
-   <div class="rr"><div class="t">新進</div><div>${bl('FT '+'',nf)}${bl('PT',np)}</div></div>
-   <div class="rr"><div class="t">離職</div><div>${bl('FT',lf,'r')}${bl('PT',lp,'r')}</div></div>
-   <div class="rr"><div class="t">外籍生</div><div>${bl('履歷',rs)}${bl('錄取',hi)}</div></div>
-   <div class="rr"><div class="t">在地生</div><div>${bl('履歷',lrs)}${bl('錄取',lhi)}</div></div>
+   <div class="rr"><div class="t">新進</div><div>${bl('FT '+'',nf)}${bl('PT',np)}<div class="rn">${cr('FT','rf','g')}${cr('PT','rp','g')}</div></div></div>
+   <div class="rr"><div class="t">離職</div><div>${bl('FT',lf,'r')}${bl('PT',lp,'r')}<div class="rn">${cr('FT','lf','r')}${cr('PT','lp','r')}</div></div></div>
+   <div class="rr"><div class="t">外籍生</div><div>${bl('履歷',rs)}${bl('錄取',hi)}${rn('res','hire')}</div></div>
+   <div class="rr"><div class="t">在地生</div><div>${bl('履歷',lrs)}${bl('錄取',lhi)}${rn('lres','lhire')}</div></div>
    <div class="gn">待補最多餐廳：${top3}</div></div>`;
   const tr=GR.map(([gn,list])=>{const a=list.map(x=>by[x]);const tm=sum(a,r=>n(r.e.tm));const mo=Math.max(0,...a.map(r=>n(r.e.tmo)));const nms=a.map(r=>tnList(r.e,esc)).filter(Boolean).join('、');
     return `<div class="tr"><span class="tg">${gn}</span><span>培訓 ${tm} 人${mo?' | 預計完成 '+mo+' 月':''}${nms?`<br><small style="font-size:15px;font-weight:500;color:#3d5a4a">${nms}</small>`:''}</span>${bar(tm?Math.min(100,tm*34):0)}</div>`}).join('');
