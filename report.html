@@ -95,7 +95,7 @@ td.n{color:#D6192B;font-weight:900}
 .db .st3 b{font-size:40px;font-weight:900;color:#157a3a;line-height:1.2}
 .db .tr{display:grid;grid-template-columns:130px 1fr 150px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e8e3;font-size:18px;font-weight:700}
 .db .tr .tg{background:#e4f2e8;border-radius:9px;padding:6px 8px;text-align:center;font-weight:900}
-.db .tp{display:grid;grid-template-columns:44px 1fr 250px 100px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e8e3;font-size:21px;font-weight:700}
+.db .tp{display:grid;grid-template-columns:44px 118px 1fr 96px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e8e3;font-size:21px;font-weight:700}
 .db .no{width:36px;height:36px;border-radius:50%;background:#fbe0e2;color:#c5222a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
 .db .no.a{background:#c5222a;color:#fff}
 .db .tp em{font-style:normal;color:#c5222a;font-weight:900}
@@ -174,20 +174,21 @@ function calc(){const P=PER();return RS.map(name=>{const t=RD.targets[name];
   if(!t)return{name,none:true,filled:any,e};
   let f=n(t.cft),p=n(t.cpt),res=0,hire=0,lres=0,lhire=0;
   for(const w in RD.weeks){if(w>P.end)continue;const x=RD.weeks[w][name];if(!x)continue;f+=n(x.rf)-n(x.lf);p+=n(x.rp)-n(x.lp);res+=n(x.res);hire+=n(x.hire);lres+=n(x.lres);lhire+=n(x.lhire)}
-  return{name,t,f,p,res,hire,lres,lhire,filled:any,e,gf:Math.max(0,n(t.ft)-f),gp:Math.max(0,n(t.pt)-p)}})}
+  return{name,t,f,p,res,hire,lres,lhire,filled:any,e,gf:Math.max(0,n(t.ft)-f),gp:Math.max(0,n(t.pt)-p),ptt:n(t.tgt),pt2:n(t.cpt2)+(p-n(t.cpt)),pg:Math.max(0,n(t.tgt)-(n(t.cpt2)+(p-n(t.cpt)))),lg:Math.max(0,n(t.lead)-n(t.cl2)),lg0:Math.max(0,n(t.lead)-n(t.cl)),pg0:Math.max(0,n(t.tgt)-p)}})}
 function report(){
   const U=PER().u;
   const R=calc(),by={};R.forEach(r=>by[r.name]=r);const A=R.filter(r=>!r.none),filled=R.filter(r=>r.filled).length;
+const nw=r=>`<td style="font-size:13px;line-height:1.4;white-space:nowrap">${n(r.e.rf)||n(r.e.rp)?(n(r.e.rf)?'FT '+n(r.e.rf):'')+(n(r.e.rf)&&n(r.e.rp)?'<br>':'')+(n(r.e.rp)?'PT '+n(r.e.rp):''):'<span class="no">—</span>'}</td>`;
   const g=GR.map(([gn,list])=>{const rows=list.map(nm=>{const r=by[nm];const tag=r.filled?'':' <span class="no">未填</span>';
     const dk=r.t?`<td style="font-size:12px;line-height:1.4;white-space:nowrap">PT ${n(r.t.cpt2)}<br>組長 ${n(r.t.cl2)}</td>`:'<td class="no">—</td>';
-    return r.none?`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="no">—</td><td class="no">—</td>${dk}</tr>`
-    :`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="n">${r.gf}</td><td class="n">${r.gp}</td>${dk}</tr>`}).join('');
-    return `<div class="card"><div class="gt"><span>${gn}</span><em>${list.length} 家</em></div><table><thead><tr><th>餐廳</th><th>招募</th><th>離職</th><th>FT缺</th><th>訓練員缺</th><th>扣低工</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join('');
+    return r.none?`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="no">—</td>${nw(r)}${dk}</tr>`
+    :`<tr><td>${nm}${tag}</td><td>${n(r.e.rf)+n(r.e.rp)}</td><td>${n(r.e.lf)+n(r.e.lp)}</td><td class="n">${r.gf}</td>${nw(r)}${dk}</tr>`}).join('');
+    return `<div class="card"><div class="gt"><span>${gn}</span><em>${list.length} 家</em></div><table><thead><tr><th>餐廳</th><th>招募</th><th>離職</th><th>FT缺</th><th>新進人員</th><th>扣低工</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join('');
   const tr=R.filter(r=>n(r.e.tm)>0).map(r=>`<tr><td>${r.name}</td><td>${n(r.e.tm)}</td><td>${r.e.tmo?r.e.tmo+' 月':'—'}</td><td style="font-size:13px">${(r.e.tn&&r.e.tn.length)?tnList(r.e,esc):'—'}</td></tr>`).join('');
   const noT=R.filter(r=>r.none).length;
   return hdr('區經理報告','統計'+(mode==='w'?'週期 ':'月份 ')+PER().rng,0)+`<div class="body">${msg?`<div class="msg">${msg}</div>`:''}${periodPick()}
   <div class="hint" style="text-align:center">${U}已填 ${filled}／${RS.length} 家${noT?'｜'+noT+' 家尚未設定目標':''}</div>
-  <div class="sum"><div class="s"><b>${sum(R,r=>n(r.e.rf)+n(r.e.rp))}</b><span>招募</span></div><div class="s"><b>${sum(R,r=>n(r.e.lf)+n(r.e.lp))}</b><span>離職</span></div><div class="s"><b>${sum(A,r=>r.gf)}</b><span>FT缺</span></div><div class="s"><b>${sum(A,r=>r.gp)}</b><span>訓練員缺</span></div></div>
+  <div class="sum"><div class="s"><b>${sum(R,r=>n(r.e.rf)+n(r.e.rp))}</b><span>招募</span></div><div class="s"><b>${sum(R,r=>n(r.e.lf)+n(r.e.lp))}</b><span>離職</span></div><div class="s"><b>${sum(A,r=>r.gf)}</b><span>FT缺</span></div><div class="s"><b>${sum(A,r=>r.gp)}</b><span>訓練員缺</span></div></div></div>
   ${g}
   <div class="card"><h2>外籍生招募</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="s" style="box-shadow:none"><b>${sum(R,r=>n(r.e.res))}</b><span>${U}履歷</span></div><div class="s" style="box-shadow:none"><b style="color:#2E9E4F">${sum(R,r=>n(r.e.hire))}</b><span>${U}錄取</span></div></div><div class="hint" style="margin-top:8px">累計履歷 ${sum(A,r=>r.res)} 份｜累計錄取 ${sum(A,r=>r.hire)} 人</div></div>
   <div class="card"><h2>在地生招募</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="s" style="box-shadow:none"><b>${sum(R,r=>n(r.e.lres))}</b><span>${U}履歷</span></div><div class="s" style="box-shadow:none"><b style="color:#2E9E4F">${sum(R,r=>n(r.e.lhire))}</b><span>${U}錄取</span></div></div><div class="hint" style="margin-top:8px">累計履歷 ${sum(A,r=>r.lres)} 份｜累計錄取 ${sum(A,r=>r.lhire)} 人</div></div>
@@ -199,26 +200,31 @@ function dashHTML(){
   const P=PER(),U=P.u;
   const R=calc(),A=R.filter(r=>!r.none);
   const by={};R.forEach(r=>by[r.name]=r);
-  const tFT=sum(A,r=>n(r.t.ft)),tPT=sum(A,r=>n(r.t.pt)),cF=sum(A,r=>r.f),cP=sum(A,r=>r.p);
+  const tFT=sum(A,r=>n(r.t.ft)),tPT=sum(A,r=>r.ptt),cF=sum(A,r=>r.f),cP=sum(A,r=>r.pt2);
   const nf=sum(R,r=>n(r.e.rf)),np=sum(R,r=>n(r.e.rp)),lf=sum(R,r=>n(r.e.lf)),lp=sum(R,r=>n(r.e.lp));
   const kc=(c,l,v,s)=>`<div class="kc ${c}"><div class="l">${l}</div><b>${v}</b><div class="s">${s}</div></div>`;
-  const kp=kc('','FT達成率',pct(cF,tFT)+'%','編制 '+tFT+' | 現有 '+cF)+kc('','訓練員達成率',pct(cP,tPT)+'%','編制 '+tPT+' | 現有 '+cP)
-   +kc('bad','FT缺口',sum(A,r=>r.gf)+'人',U+'待補')+kc('bad','訓練員缺口',sum(A,r=>r.gp)+'人',U+'待補')
-   +kc('',U+'新進',nf+np,'FT '+nf+' | PT '+np)+kc('bad',U+'離職',lf+lp,'FT '+lf+' | PT '+lp);
+  const cP0=sum(A,r=>r.p),tLd=sum(A,r=>n(r.t.lead)),cL2=sum(A,r=>n(r.t.cl2)),cL0=sum(A,r=>n(r.t.cl));
+  const tg2=(t,c)=>'目標 '+t+' | 現有 '+c;
+  const kp=kc('','FT達成率',pct(cF,tFT)+'%',tg2(tFT,cF))+kc('','PT達成率(扣低工)',pct(cP,tPT)+'%',tg2(tPT,cP))
+   +kc('','PT達成率(未扣低工)',pct(cP0,tPT)+'%',tg2(tPT,cP0))+kc('','組長達成率(扣低工)',pct(cL2,tLd)+'%',tg2(tLd,cL2))
+   +kc('','組長達成率(未扣低工)',pct(cL0,tLd)+'%',tg2(tLd,cL0))+kc('',U+'新進',nf+np,'FT '+nf+' | PT '+np)
+   +kc('bad','FT缺口',sum(A,r=>r.gf)+'人',U+'待補')+kc('bad','PT缺口(扣低工)',sum(A,r=>r.pg)+'人',U+'待補')
+   +kc('bad','PT缺口(未扣低工)',sum(A,r=>r.pg0)+'人',U+'待補')+kc('bad','組長缺口(扣低工)',sum(A,r=>r.lg)+'人',U+'待補')
+   +kc('bad','組長缺口(未扣低工)',sum(A,r=>r.lg0)+'人',U+'待補')+kc('bad',U+'離職',lf+lp,'FT '+lf+' | PT '+lp);
   const bar=(v,c)=>`<div class="bar ${c||''}"><i style="width:${Math.min(100,v)}%"></i></div>`;
   const gRows=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);
     const lab=gn+'（'+list.length+'家）';
     if(!a.length)return `<tr><td><b>${lab}</b></td><td colspan="5" style="color:#8a978f">尚未設定目標</td></tr>`;
-    const pf=pct(sum(a,r=>r.f),sum(a,r=>n(r.t.ft))),pp=pct(sum(a,r=>r.p),sum(a,r=>n(r.t.pt)));
-    return `<tr><td><b>${lab}</b></td><td>${pf}%${bar(pf,pf<90?'r':'')}</td><td>${pp}%${bar(pp,pp<90?'r':'')}</td><td class="rd">${sum(a,r=>r.gf)}</td><td class="rd">${sum(a,r=>r.gp)}</td><td style="text-align:center;font-size:13px;line-height:1.35">PT ${sum(a,r=>n(r.t.cpt2))}<br>組長 ${sum(a,r=>n(r.t.cl2))}</td></tr>`}).join('');
+    const pf=pct(sum(a,r=>r.f),sum(a,r=>n(r.t.ft))),pp=pct(sum(a,r=>r.pt2),sum(a,r=>r.ptt));
+    return `<tr><td><b>${lab}</b></td><td>${pf}%${bar(pf,pf<90?'r':'')}</td><td>${pp}%${bar(pp,pp<90?'r':'')}</td><td class="rd">${sum(a,r=>r.gf)}</td><td class="rd">${sum(a,r=>r.lg)}</td><td style="text-align:center;font-size:13px;line-height:1.35">PT ${sum(a,r=>n(r.t.cpt2))}<br>組長 ${sum(a,r=>n(r.t.cl2))}</td></tr>`}).join('');
   const mx=Math.max(1,nf,np,lf,lp,sum(R,r=>n(r.e.res)),sum(R,r=>n(r.e.hire)),sum(R,r=>n(r.e.lres)),sum(R,r=>n(r.e.lhire)));
   const cr=(lab,f,cls)=>{const a=R.filter(r=>n(r.e[f])>0).map(r=>`<span class="chip ${cls||''}">${esc(r.name)} <b>${n(r.e[f])}</b></span>`);return `<div class="cr"><em>${lab}</em>${a.length?a.join(''):'<span class="nc">—</span>'}</div>`};
   const rn=(a,b,c)=>`<div class="rn">${cr('履歷',a,c)}${cr('錄取',b,c)}</div>`;
   const bl=(l,v,c)=>`<div class="bl"><span>${l}</span>${bar(v/mx*100,c)}<span>${v}</span></div>`;
   const rs=sum(R,r=>n(r.e.res)),hi=sum(R,r=>n(r.e.hire)),lrs=sum(R,r=>n(r.e.lres)),lhi=sum(R,r=>n(r.e.lhire));
-  const gaps=A.map(r=>({n:r.name,f:r.gf,p:r.gp,g:r.gf+r.gp})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g);
+  const gaps=A.map(r=>({n:r.name,f:r.gf,p:r.pg,g:r.gf+r.pg})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g);
   const top3=gaps.slice(0,3).map(x=>x.n).join('、')||'目前沒有缺口';
-  const pn1=`<div class="pn"><h2>人力配置總覽</h2><table class="ov"><thead><tr><th>管理單位</th><th>FT達成率</th><th>訓練員達成</th><th style="text-align:center">FT缺口</th><th style="text-align:center">訓練員缺口</th><th style="text-align:center">扣低工</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
+  const pn1=`<div class="pn"><h2>人力配置總覽</h2><table class="ov"><thead><tr><th>管理單位</th><th>FT達成率</th><th>PT達成率<br>(扣低工)</th><th style="text-align:center">FT缺口</th><th style="text-align:center">組長缺口<br>(扣低工)</th><th style="text-align:center">扣低工</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
   const pn2=`<div class="pn"><h2>招募狀況（${U}）</h2>
    <div class="rr"><div class="t">新進</div><div>${bl('FT '+'',nf)}${bl('PT',np)}<div class="rn">${cr('FT','rf','g')}${cr('PT','rp','g')}</div></div></div>
    <div class="rr"><div class="t">離職</div><div>${bl('FT',lf,'r')}${bl('PT',lp,'r')}<div class="rn">${cr('FT','lf','r')}${cr('PT','lp','r')}</div></div></div>
@@ -228,9 +234,9 @@ function dashHTML(){
   const tr=GR.map(([gn,list])=>{const a=list.map(x=>by[x]);const tm=sum(a,r=>n(r.e.tm));const mo=Math.max(0,...a.map(r=>n(r.e.tmo)));const nms=a.map(r=>tnList(r.e,esc)).filter(Boolean).join('、');
     return `<div class="tr"><span class="tg">${gn}</span><span>培訓 ${tm} 人${mo?' | 預計完成 '+mo+' 月':''}${nms?`<br><small style="font-size:15px;font-weight:500;color:#3d5a4a">${nms}</small>`:''}</span>${bar(tm?Math.min(100,tm*34):0)}</div>`}).join('');
   const pn3=`<div class="pn"><h2>組長培訓計劃</h2><div class="st3"><div><span>現有組長</span><b>${sum(A,r=>n(r.t.cl))}人</b></div><div><span>組長目標</span><b>${sum(A,r=>n(r.t.lead))}人</b></div><div><span>預計培訓</span><b>${sum(R,r=>n(r.e.tm))}人</b></div></div>${tr}</div>`;
-  const tp=gaps.length?gaps.slice(0,5).map((x,i)=>`<div class="tp"><span class="no ${i<2?'a':''}">${i+1}</span><span>${x.n}</span><span style="white-space:nowrap">缺FT <em>${x.f}</em>人｜缺PT <em>${x.p}</em>人</span>${i<2?'<span class="bd">缺口最大</span>':'<span></span>'}</div>`).join(''):'<p style="font-size:20px;font-weight:700;color:#157a3a">目前沒有缺口，人力已達標。</p>';
-  const gg=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);return{gn,p:sum(a,r=>r.gp),f:sum(a,r=>r.gf)}}).sort((a,b)=>(b.p+b.f)-(a.p+a.f))[0];
-  const insight=gg&&(gg.p+gg.f)>0?`${U} ${gg.gn} 缺口較高（FT ${gg.f}、訓練員 ${gg.p}），建議優先補足人力，並同步追蹤組長培育進度。`:U+'各單位人力皆已達標，持續追蹤離職狀況與組長培育進度。';
+  const tp=gaps.length?gaps.slice(0,5).map((x,i)=>`<div class="tp"><span class="no ${i<2?'a':''}">${i+1}</span><span style="white-space:nowrap">${x.n}</span><span style="white-space:nowrap;font-size:18px">缺FT <em>${x.f}</em>人｜缺PT(扣低工) <em>${x.p}</em>人</span>${i<2?'<span class="bd">缺口最大</span>':'<span></span>'}</div>`).join(''):'<p style="font-size:20px;font-weight:700;color:#157a3a">目前沒有缺口，人力已達標。</p>';
+  const gg=GR.map(([gn,list])=>{const a=list.map(x=>by[x]).filter(r=>!r.none);return{gn,p:sum(a,r=>r.pg),f:sum(a,r=>r.gf)}}).sort((a,b)=>(b.p+b.f)-(a.p+a.f))[0];
+  const insight=gg&&(gg.p+gg.f)>0?`${U} ${gg.gn} 缺口較高（缺FT ${gg.f}、缺PT(扣低工) ${gg.p}），建議優先補足人力，並同步追蹤組長培育進度。`:U+'各單位人力皆已達標，持續追蹤離職狀況與組長培育進度。';
   const ck='<span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
   const mp=['優先補足 FT / PT 缺口較大餐廳','追蹤新進報到與離職補實進度','依尖峰時段檢視跨店支援配置','推動組長養成，建立人才梯隊'].map(t=>`<div class="mp">${ck}<span>${t}</span></div>`).join('');
   const filled=R.filter(r=>r.filled).length;
