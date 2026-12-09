@@ -106,7 +106,7 @@ function home(){
 function target(){
   const t=S.targets[me]||{};
   return hdr('設定目標',me,1)+`<div class="body" id="pg"><div class="card"><h2>人力目標</h2>${st('tgt','人員目標',t.tgt)}${st('lead','組長目標',t.lead)}${st('ft','FT 目標',t.ft)}${st('pt','訓練員目標',t.pt)}</div>
-  <div class="card"><h2>目前在職人數</h2><p class="hint" style="margin:0 0 8px">用來計算達成率與缺口，之後會自動加上每週新進、扣掉離職。</p>${st('cft','現有 FT',t.cft)}${st('cpt','現有 PT',t.cpt)}${st('cpt2','現有 PT（扣低工）',t.cpt2)}${st('cl','現有組長',t.cl)}${st('cl2','現有組長（扣低工）',t.cl2)}</div>
+  <div class="card"><h2>目前在職人數</h2><p class="hint" style="margin:0 0 8px">用來計算達成率與缺口，之後會自動加上每週新進、扣掉離職。</p>${st('cft','現有 FT',t.cft)}${st('cpt','現有 PT',t.cpt)}${st('cpt2','PT 低工人數',t.cpt2)}${st('cl','現有組長',t.cl)}${st('cl2','組長低工人數',t.cl2)}</div>
   <button class="btn" data-save="target">儲存目標</button>${stat()}</div>`;
 }
 const rec=()=>(S.weeks[wk]||{})[me]||{};
