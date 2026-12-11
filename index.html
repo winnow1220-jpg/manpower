@@ -73,7 +73,7 @@ if(RS.indexOf(me)<0)me='';
 const online=()=>API.indexOf('https://')===0;
 const post=b=>online()?(b.action==='target'?rpc('save_target',{p_name:b.name,d:b.d}):rpc('save_week',{p_name:b.name,p_wk:b.wk,d:b.d})).then(j=>{if(!j||!j.ok)throw 0}):Promise.resolve();
 const IMG=k=>{const d=new Date(),md=(d.getMonth()+1)*100+d.getDate();
-  const xm=md>=1221&&md<=1226,ny=!xm&&(md>=1220||md<=106);
+  const xm=md>=1221&&md<=1226,ny=!xm&&(md>=1227||md<=106);
   const X={picnic:'xm_tree.png',thumb:'xm_santa.webp',tart:'xm_sleigh.png',burger:'xm_santa.webp'},N={picnic:'ny_clock.png',thumb:'ny_balloon.webp',tart:'ny_2027.png',burger:'ny_balloon.webp'};
   return 'img/'+(xm?X[k]:ny?N[k]:'kun_'+k+'.png')};
 const n=v=>Math.max(0,parseInt(v)||0);
