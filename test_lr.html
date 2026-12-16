@@ -114,12 +114,11 @@ function target(){
   <button class="btn" data-save="target">儲存目標</button>${stat()}</div>`;
 }
 const rec=()=>(S.weeks[wk]||{})[me]||{};
-const REASONS=['升學／學業','搬家／交通不便','排班／工作時間','薪資／福利','家庭因素','健康因素','另有工作／轉換跑道','與同事或主管相處','其他'];
-let LR=[],LRO=[];
-const lrHTML=c=>{if(!c)return '';let h='<div style="font-weight:900;font-size:16px;margin:10px 0 4px">離職 PT 原因（'+c+' 位，每位都要選）</div>';for(let i=0;i<c;i++){h+=`<div class="row" style="flex-wrap:wrap;gap:6px"><span>第 ${i+1} 位</span><select class="sel" style="flex:1;min-width:150px;border-radius:14px;background:#FFF4E0;padding:8px 6px" data-lr="${i}" aria-label="第 ${i+1} 位離職原因"><option value="">請選擇原因</option>${REASONS.map(r=>`<option${LR[i]===r?' selected':''}>${r}</option>`).join('')}</select>${LR[i]==='其他'?`<input class="in" style="width:100%" type="text" maxlength="20" placeholder="請寫明原因（20 字內）" data-lro="${i}" value="${(LRO[i]||'').replace(/[<>&"'`\\]/g,'')}" aria-label="第 ${i+1} 位其他原因" autocomplete="off">`:''}</div>`}return h};
+let LR=[];
+const lrHTML=c=>{if(!c)return '';let h='<div style="font-weight:900;font-size:16px;margin:10px 0 4px">離職 PT 原因（'+c+' 位，每位都要寫）</div>';for(let i=0;i<c;i++){h+=`<div class="row" style="flex-wrap:wrap;gap:6px"><span>第 ${i+1} 位</span><input class="in" style="flex:1;min-width:170px" type="text" maxlength="30" placeholder="請寫離職原因（30 字內）" data-lr="${i}" value="${(LR[i]||'').replace(/[<>&"'`\\]/g,'')}" aria-label="第 ${i+1} 位離職原因" autocomplete="off"></div>`}return h};
 function refreshLR(){const inp=document.querySelector('#pg [data-k="lp"]');if(!inp)return;let c=n(inp.value);if(c>10)c=10;const b=document.getElementById('lrbox');if(b)b.innerHTML=lrHTML(c);clrErr()}
 const clrErr=()=>{const e=document.getElementById('lrerr');if(e)e.innerHTML=''};
-function week(){const d=rec();LR=[];LRO=[];(Array.isArray(d.lr)?d.lr:[]).forEach((x,i)=>{if(typeof x==='string'&&x.indexOf('其他：')===0){LR[i]='其他';LRO[i]=x.slice(3)}else LR[i]=x});return hdr('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}<div id="lrbox">${lrHTML(Math.min(10,n(d.lp)))}</div></div><div id="lrerr"></div><button class="btn" data-save="week">送出本週填報</button>${stat()}</div>`}
+function week(){const d=rec();LR=[];(Array.isArray(d.lr)?d.lr:[]).forEach((x,i)=>{if(typeof x==='string')LR[i]=x});return hdr('每週填報',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>招募・離職</h2>${st('rf','本週新進 FT',d.rf)}${st('rp','本週新進 PT',d.rp)}${st('lf','本週離職 FT',d.lf)}${st('lp','本週離職 PT',d.lp)}<div id="lrbox">${lrHTML(Math.min(10,n(d.lp)))}</div></div><div id="lrerr"></div><button class="btn" data-save="week">送出本週填報</button>${stat()}</div>`}
 function foreign(){const d=rec();return hdr('外籍生／在地生招募',me,1)+`<div class="body" id="pg">${weekPick()}<div class="card"><h2>外籍生</h2>${st('res','收到履歷（份）',d.res)}${st('hire','錄取人數',d.hire)}</div><div class="card"><h2>在地生</h2>${st('lres','收到履歷（份）',d.lres)}${st('lhire','錄取人數',d.lhire)}</div><button class="btn" data-save="foreign">送出外籍生／在地生資料</button>${stat()}</div>`}
 let TN=[],TNM=[];
 const monthOpts=v=>'<option value="">月份</option>'+[...Array(12)].map((_,i)=>`<option value="${i+1}"${Number(v)===i+1?' selected':''}>${i+1} 月</option>`).join('');
@@ -152,15 +151,14 @@ app.addEventListener('click',e=>{
     if(t.dataset.save==='train'){const c=Math.min(10,d.tm),nm=TN.slice(0,c).map(x=>(x||'').trim()),mm=[...Array(c)].map((_,i)=>Number(TNM[i])||0);
       if(nm.length<c||nm.some(x=>!/^[^<>&"'`\\]{1,10}$/.test(x))||mm.some(x=>x<1||x>12)){const el=document.getElementById('tnerr');if(el){el.textContent='請把 '+c+' 位培訓人員的姓名和預計完成月份都填好（姓名 1～10 個字，不能有 < > & 引號）。';el.scrollIntoView({block:'center'})}return}
       d.tm=c;d.tn=nm;d.tnm=mm;d.tmo=c?Math.max(...mm):''}
-    if(t.dataset.save==='week'){const c=d.lp,bad=c>10||[...Array(Math.min(c,10))].some((_,i)=>!LR[i]||(LR[i]==='其他'&&(!(LRO[i]||'').trim()||/[<>&"'`\\]/.test(LRO[i]))));
+    if(t.dataset.save==='week'){const c=d.lp,bad=c>10||[...Array(Math.min(c,10))].some((_,i)=>!(LR[i]||'').trim()||/[<>&"'`\\]/.test(LR[i]));
       if(bad){const e=document.getElementById('lrerr');if(e){e.innerHTML='<div style="text-align:center;padding:6px 0"><img src="img/warn_angry.png" alt="" width="170" height="170" style="width:170px;height:auto"><div style="font-weight:900;font-size:18px;color:#D6192B;margin-top:4px">'+(c>10?'離職超過 10 位，請分兩次填報。':'請先填寫離職原因，才能送出喔！')+'</div></div>';e.scrollIntoView({block:'center'})}return}
-      d.lr=[...Array(c)].map((_,i)=>LR[i]==='其他'?'其他：'+LRO[i].trim():LR[i]);okLove=true}
+      d.lr=[...Array(c)].map((_,i)=>LR[i].trim());okLove=true}
     (S.weeks[wk]=S.weeks[wk]||{})[me]=d;keep();err='';
     post({action:'week',wk,name:me,d}).then(()=>finish('home',me+' 本週（'+range(wk)+'）的資料已送給區經理，辛苦了！')).catch(fail)}
 });
-app.addEventListener('input',e=>{const x=e.target;if(x.dataset&&x.dataset.tn!==undefined){TN[Number(x.dataset.tn)]=x.value;const el=document.getElementById('tnerr');if(el)el.textContent=''}else if(x.dataset&&x.dataset.k==='tm')refreshNames();else if(x.dataset&&x.dataset.k==='lp')refreshLR();else if(x.dataset&&x.dataset.lro!==undefined){LRO[Number(x.dataset.lro)]=x.value;clrErr()}});
+app.addEventListener('input',e=>{const x=e.target;if(x.dataset&&x.dataset.tn!==undefined){TN[Number(x.dataset.tn)]=x.value;const el=document.getElementById('tnerr');if(el)el.textContent=''}else if(x.dataset&&x.dataset.k==='tm')refreshNames();else if(x.dataset&&x.dataset.k==='lp')refreshLR();else if(x.dataset&&x.dataset.lr!==undefined){LR[Number(x.dataset.lr)]=x.value;clrErr()}});
 app.addEventListener('change',e=>{
-  if(e.target.dataset&&e.target.dataset.lr!==undefined){const i=Number(e.target.dataset.lr);LR[i]=e.target.value;if(e.target.value!=='其他')LRO[i]='';const b=document.getElementById('lrbox'),inp=document.querySelector('#pg [data-k="lp"]');if(b&&inp)b.innerHTML=lrHTML(Math.min(10,n(inp.value)));clrErr();return}
   if(e.target.dataset&&e.target.dataset.tm!==undefined){TNM[Number(e.target.dataset.tm)]=e.target.value;const el=document.getElementById('tnerr');if(el)el.textContent='';return}
   if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('tst_me3',me)}catch(x){}render();pull()}
   else if(e.target.id==='wd'&&e.target.value){wk=iso(monday(e.target.value));render()}
