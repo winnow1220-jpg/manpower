@@ -55,7 +55,7 @@ td.n{color:#D6192B;font-weight:900}
 
 </style>
 </head>
-<body><div style="background:#2E9E4F;color:#fff;text-align:center;font-weight:900;font-size:15px;padding:6px">測試版・資料不會真的送出，可以放心試填</div>
+<body><div style="background:#2E9E4F;color:#fff;text-align:center;font-weight:900;font-size:15px;padding:6px">測試版・資料不會真的送出，可以放心試填（加上 ?notice=1 可隨時看到每月提醒視窗）</div>
 <div id="app"></div>
 <script>
 const BUILTIN=[['Ac-avery',['新竹民生','新竹中正','新竹亞太','新竹竹東','竹北中華']],['Ac-Abby',['新竹湖口','新竹竹北','竹北自強','新竹新豐']],['獨立餐廳 1',['新竹光復']],['獨立餐廳 2',['新竹清大']]];
@@ -135,7 +135,15 @@ function done(){
 
 const V={home,target,week,foreign,train,done};
 const app=document.getElementById('app');
-function render(){app.innerHTML=V[page]();window.scrollTo(0,0)}
+let noticeDone=false;
+const NOTICE_ON=()=>new Date().getDate()<=5||location.search.indexOf('notice=1')>=0;
+function monthNotice(){const m=new Date().getMonth()+1,o=document.createElement('div');o.id='mnotice';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','mntitle');
+  o.style.cssText='position:fixed;inset:0;background:rgba(59,29,20,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px';
+  o.innerHTML=`<div style="background:#FFF4E0;border:3px solid #3B1D14;border-radius:24px;box-shadow:0 6px 0 #3B1D14;max-width:360px;width:100%;padding:20px 18px;text-align:center"><div id="mntitle" style="font-weight:900;font-size:22px;color:#D6192B">📣 ${m} 月更新提醒</div><p style="font-size:17px;line-height:1.7;margin:10px 0 6px;font-weight:700">每月 1～5 號，請先到「設定目標」更新<br><span style="color:#D6192B">目前在職人數</span></p><p style="font-size:15px;line-height:1.7;margin:0 0 14px;color:#5a3a2e">現有 FT、現有 PT、PT 低工人數、現有組長、組長低工人數</p><button class="btn" id="mngo">前往設定目標</button><button class="btn" id="mnlater" style="margin-top:10px;background:#fff;color:#3B1D14">稍後再說</button></div>`;
+  document.body.appendChild(o);const close=()=>{o.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',esc);o.querySelector('#mnlater').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
+  o.querySelector('#mngo').onclick=()=>{close();msg=err='';page='target';render()};o.querySelector('#mngo').focus()}
+function render(){app.innerHTML=V[page]();window.scrollTo(0,0);if(page==='home'&&me&&!noticeDone&&NOTICE_ON()){noticeDone=true;monthNotice()}}
 const soft=()=>{const a=document.activeElement;if(page==='home'&&(!a||!/INPUT|SELECT/.test(a.tagName))){const y=window.scrollY;app.innerHTML=V[page]();window.scrollTo(0,y)}};
 function readForm(){const o={};document.querySelectorAll('#pg [data-k]').forEach(i=>{o[i.dataset.k]=i.dataset.k==='tmo'?i.value:n(i.value)});return o}
 let okLove=false;
